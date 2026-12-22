@@ -24,26 +24,22 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 #hero{background:var(--sky);color:#fff;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:26px;transition:background .5s}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #place{font-weight:700;font-size:18px;text-align:left;padding:0}#refresh{font-size:14px;padding:0 14px;background:#0003;border-radius:22px}
-.now{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}
+.now{display:flex;align-items:center;justify-content:space-between;margin:0}
 #temp{font-size:92px;line-height:1;font-weight:600;letter-spacing:-3px}
-#feels{font-size:15px}#pic svg{width:138px;height:138px;display:block}
+#feels{font-size:15px;margin-bottom:12px}#pic svg{width:138px;height:138px;display:block}
 #head{font-size:30px;line-height:1.1;font-weight:700;text-wrap:balance}#agree{margin-top:8px;font-size:16px}
 #note{background:#0004;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:14px}#note button{text-decoration:underline;font-weight:700;padding:0 4px}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-inline:-18px;padding-inline:0 18px}
-#grid{border-collapse:separate;border-spacing:2px 3px;font-size:14px;text-align:center}
-#grid th{font-weight:500;position:sticky;left:0;background:var(--bg);text-align:left;padding:0 8px 0 18px;white-space:nowrap;z-index:1;font-size:13px}
-#grid td{width:42px;min-width:42px;height:32px;padding:0}#grid td.c{background:var(--fill);border-radius:5px;font-size:13px;font-variant-numeric:tabular-nums}
-#grid td.x{color:var(--mute)}#grid td svg{width:28px;height:28px;display:block;margin:auto}#grid .t{font-size:16px;font-weight:700}#grid .sum td{font-weight:700}
-#grid .day:not(.c){box-shadow:-3px 0 0 -1px var(--mute)}
-.hr{display:grid;grid-template-columns:50px 34px 1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);min-height:56px;padding:6px 0;font-variant-numeric:tabular-nums}.hr svg{width:34px;height:34px;display:block}.hr>:last-child{text-align:right}.hr .f{font-size:19px;font-weight:700;display:block;line-height:1.2}.hr b{display:block;line-height:1.25}.hd{font-weight:700;padding:16px 0 8px}
-.walk{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.walk b{font-size:19px;display:block}.walk span:first-child{color:var(--mute);padding-top:2px}
-#days details{border-top:1px solid var(--line)}
-#days summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:58px 30px 76px 1fr;align-items:center;gap:8px;min-height:54px}#days summary b{white-space:nowrap}
-#days summary::-webkit-details-marker{display:none}#days svg{width:30px;height:30px;display:block}
-.pips{display:flex;gap:3px;margin-bottom:3px}.pips i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--rain)}.pips i.on{background:var(--rain)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:13px;padding:3px;margin-top:20px}.seg button{border-radius:10px;font-weight:700;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0002}
+#chips{display:flex;gap:6px;overflow-x:auto;margin:14px -18px 0;padding:0 18px;scrollbar-width:none}#chips button{flex:none;padding:4px 13px;border-radius:12px;background:var(--fill);font-size:14px;font-weight:600;line-height:1.25;min-height:50px}#chips button span{display:block;color:var(--rain);font-size:13px}#chips button[aria-pressed=true]{background:var(--rain);color:light-dark(#fff,#0b1622)}#chips button[aria-pressed=true] span{color:inherit}
+.big{display:flex;gap:28px;align-items:flex-start;margin:10px 0 16px}.big strong{font-size:50px;line-height:1;letter-spacing:-1px;display:block}.big>:first-child strong{color:var(--rain)}
+.split{display:flex;gap:3px;height:14px}.split i{border-radius:4px;background:var(--fill);border:1px solid var(--line)}.split i.on{background:var(--rain);border-color:var(--rain)}.split i{flex:1}.keys{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}.keys b{color:var(--rain)}
+#mins{margin-top:18px;background:var(--fill);border-radius:14px;padding:12px 14px}.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;align-items:end;height:52px;margin-top:10px}.bars i{background:var(--rain);border-radius:4px 4px 0 0;min-height:2px}.bt{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+#chart{display:block;width:100%;height:190px;margin-top:22px}#chart text{fill:var(--ink);font-size:13px;text-anchor:middle}#chart .m{fill:var(--mute)}
+#quip{margin-top:10px;font-size:15px;opacity:.9}
+.hr{display:grid;grid-template-columns:44px 30px 1fr 54px 52px;gap:8px;align-items:center;border-top:1px solid var(--line);min-height:58px;padding:6px 0;font-variant-numeric:tabular-nums}.hr svg{width:30px;height:30px;display:block}.hr b{display:block;line-height:1.25}.hr .r{text-align:right}.hr .f{font-size:19px;font-weight:700;display:block;line-height:1.2}.ch{color:var(--rain)}.low{color:var(--mute)}
+#days button{width:100%;text-align:left;border-top:1px solid var(--line);display:grid;grid-template-columns:58px 28px 110px 1fr;align-items:center;gap:8px;min-height:60px;padding:6px 0;font-variant-numeric:tabular-nums}#days button>b{white-space:nowrap}#days svg{width:30px;height:30px;display:block}#days .c{font-weight:700;color:var(--rain);white-space:nowrap}#days .low{color:var(--mute)}
 .small{font-size:13px;color:var(--mute);line-height:1.2}
 .rng{display:grid;grid-template-columns:32px 1fr 32px;align-items:center;gap:6px;font-variant-numeric:tabular-nums}.rng span:last-child{font-weight:700;text-align:right}.track{height:7px;border-radius:4px;background:var(--fill);position:relative}.track i{position:absolute;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#5aa9f5,#f7b500)}
-.md{display:grid;grid-template-columns:1fr auto 74px;gap:4px 14px;padding:4px 0 14px;font-size:14px;font-variant-numeric:tabular-nums}.md span:nth-child(3n){text-align:right}
 .row{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);min-height:56px}.row>.go{flex:1;text-align:left;padding:8px 0}.row b{display:block}.del{color:var(--mute);padding:0 8px;font-size:14px}
 input{width:100%;height:46px;font-size:16px;border:1px solid var(--line);background:var(--fill);border-radius:11px;padding:0 12px;-webkit-appearance:none}label{font-size:14px;color:var(--mute);display:block}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.btn{background:var(--rain);color:light-dark(#fff,#0b1622);border-radius:12px;padding:0 18px;font-weight:700;width:100%}.alt{background:var(--fill);color:var(--ink)}
@@ -58,15 +54,16 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 <main id="v-forecast">
  <div id="hero"><div class="wrap">
   <div class="top"><button id="place">Rome</button><button id="refresh">Refresh</button></div>
-  <div class="now"><div><div id="temp">–</div><div id="feels">Loading</div></div><div id="pic"></div></div>
-  <h1 id="head" aria-live="polite">Asking the forecast models</h1><p id="agree"></p><div id="note" hidden></div>
+  <div class="now"><div id="temp">–</div><div id="pic"></div></div><div id="feels">Loading</div>
+  <h1 id="head" aria-live="polite">Asking the forecast models</h1><p id="agree"></p><p id="quip"></p><div id="note" hidden></div>
  </div></div>
  <div class="wrap" id="body" hidden>
-  <section><h2>Hour by hour</h2><p class="sub">What most models expect, and how warm it will feel</p><div id="hours"></div><button class="btn alt" id="more" style="margin-top:12px">Show 48 hours</button></section>
-  <section><h2>Who says it will rain?</h2><p class="sub">Rain in mm for the hour starting at the time shown. Blank means dry.</p><div class="scroll"><table id="grid"></table></div></section>
-  <section><h2>Best times for a walk</h2><p class="sub">The driest, most comfortable hour in each part of the day</p><div id="walks"></div></section>
-  <section><h2>Next 10 days</h2><p class="sub">Filled dots are models expecting at least 1 mm of rain. Tap a day to compare them.</p><div id="days"></div></section>
-  <footer><p>Agreement shows how settled the forecast is. It isn't a probability: 4 of 5 models doesn't mean an 80% chance.</p><p style="margin-top:8px">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combined and summarised here. Not for safety decisions: check official warnings in severe weather.</p></footer>
+  <div class="seg" role="group" aria-label="Forecast length"><button id="bday" aria-pressed="true">Day</button><button id="bten" aria-pressed="false">10 days</button></div>
+  <div id="vday"><div id="chips" role="group" aria-label="Choose a day"></div>
+   <section style="padding-top:22px"><h2 id="dt"></h2><div id="odds"></div><div id="mins" hidden></div><svg id="chart" role="img"></svg><p class="small" style="text-align:center">Line: feels like. Bars: chance of rain.</p></section>
+   <section><h2>Hour by hour</h2><p class="sub">Chance and amount of rain, then feels-like temperature with air temperature below</p><div id="hours"></div><button class="btn alt" id="more" style="margin-top:12px"></button></section></div>
+  <div id="vten" hidden><section style="padding-top:22px"><h2>Next 10 days</h2><p class="sub">Tap a day to see it hour by hour. Today counts only the hours still to come.</p><div id="days"></div></section></div>
+  <footer><p>The rain chance is this app’s own estimate. It blends up to 91 ensemble runs from ECMWF and ICON with the individual models, and hasn’t been checked against past weather. A wet day means at least 0.5 mm.</p><p><button id="qb" style="text-decoration:underline"></button><p style="margin-top:8px">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combined and summarised here. Not for safety decisions: check official warnings in severe weather.</p></footer>
  </div>
 </main>
 <main id="v-trips" class="page wrap" hidden>
@@ -85,7 +82,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('aw_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('aw_'+k,JSON.stringify(v))}catch{}}};
-const API='https://api.open-meteo.com/v1/forecast',WET=.2,DAYWET=1;
+const API='https://api.open-meteo.com/v1/forecast',WET=.2,DAYWET=.5,TRIPWET=1;
 const MODELS=[['ecmwf_ifs','ECMWF','Europe'],['icon_seamless','ICON','Germany'],['gfs_seamless','GFS','US'],['meteofrance_seamless','Météo-France','France'],['ukmo_seamless','Met Office','UK'],
  ['italia_meteo_arpae_icon_2i','ItaliaMeteo','Italy',p=>p.lat>35&&p.lat<48&&p.lon>5&&p.lon<20],['jma_seamless','JMA','Japan',p=>p.lat>20&&p.lat<50&&p.lon>118&&p.lon<155]];
 let places=store.get('places',[{name:'Rome',sub:'Italy',lat:41.8919,lon:12.5113}]),cur=store.get('cur',0),trips=store.get('trips',[]),token=0,last=0,demo=false;
@@ -113,80 +110,103 @@ function agreedKind(codes,wetShare){const ks=codes.filter(c=>c!=null).map(kind);
 
 async function getJSON(u){const c=new AbortController,t=setTimeout(()=>c.abort(),15000);try{const q=await fetch(u,{signal:c.signal}),j=await q.json();if(!q.ok||j.error)throw Error(j.reason||'HTTP '+q.status);return j}finally{clearTimeout(t)}}
 const url=(b,o)=>b+'?'+new URLSearchParams(o);
+const ENS=['ecmwf_ifs025_ensemble','icon_seamless_eps'];
 async function load(p){
  const base={latitude:p.lat,longitude:p.lon,timezone:'auto',forecast_days:11};
  const ms=MODELS.filter(m=>!m[3]||m[3](p));
- const [b,...rs]=await Promise.allSettled([getJSON(url(API,{...base,current:'temperature_2m,apparent_temperature,weather_code,is_day',hourly:'apparent_temperature,is_day,uv_index'})),
+ const [b,q15,e1,e2,...rs]=await Promise.allSettled([getJSON(url(API,{...base,past_days:1,current:'temperature_2m,apparent_temperature,weather_code,is_day',hourly:'temperature_2m,apparent_temperature,is_day,precipitation_probability'})),
+  getJSON(url(API,{latitude:p.lat,longitude:p.lon,timezone:'auto',minutely_15:'precipitation',forecast_minutely_15:12})),
+  ...ENS.map(m=>getJSON(url('https://ensemble-api.open-meteo.com/v1/ensemble',{...base,models:m,hourly:'precipitation'}))),
   ...ms.map(m=>getJSON(url(API,{...base,models:m[0],hourly:'temperature_2m,precipitation,weather_code,wind_gusts_10m'})))]);
  const models=rs.map((q,i)=>q.status=='fulfilled'?{id:ms[i][0],h:q.value.hourly}:null).filter(m=>m&&m.h.temperature_2m.some(v=>v!=null));
  if(!models.length)throw Error((rs.find(q=>q.reason)||{}).reason?.message||'No forecast data');
  const ok=rs.find(q=>q.value).value;
- return {at:Date.now(),off:ok.utc_offset_seconds,cur:b.value?.current||null,best:b.value?.hourly||null,models}}
+ const ens=[e1,e2].filter(e=>e.value?.hourly).map(e=>{const h=e.value.hourly;return{time:h.time,runs:Object.keys(h).filter(k=>/^precipitation(_member\d+)?$/.test(k)).map(k=>h[k]).filter(a=>a.some(v=>v!=null))}}).filter(e=>e.runs.length);
+ return {at:Date.now(),off:ok.utc_offset_seconds,cur:b.value?.current||null,best:b.value?.hourly||null,q15:q15.value?.minutely_15||null,ens,models}}
+
+/* Every model and ensemble run is a scenario with a weight: 4 parts for the individual models together, 3 for each ensemble.
+   Chance = weight of the wet scenarios. Amount = weighted middle of the wet ones, so it means "if it rains". */
+function odds(groups,thr,prob){const S=groups.flatMap(([w,v])=>{v=v.filter(x=>x!=null);return v.map(x=>({x,w:w/v.length}))}),W=S.reduce((a,z)=>a+z.w,0);if(!W)return{c:null,mm:null,lo:null,hi:null};
+ const wet=S.filter(z=>z.x>=thr).sort((a,b)=>a.x-b.x),ww=wet.reduce((a,z)=>a+z.w,0);let c=ww/W;
+ const n=groups[0][1].filter(x=>x!=null).length;if(!groups.slice(1).some(g=>g[1].some(x=>x!=null)))c=prob!=null?(c+prob/100)/2:(c*n+.5)/(n+1);
+ const q=p=>{let a=0;for(const z of wet){a+=z.w;if(a>=p*ww-1e-9)return z.x}return null};return{c:Math.min(.98,Math.max(.02,c)),mm:q(.5),lo:q(.2),hi:q(.8)}}
+const pct=c=>c==null?'–':c<.05?'<5%':c>.95?'>95%':Math.round(c*20)*5+'%';
+const amt=v=>v==null?'0 mm':(v<1?v.toFixed(1):v<10?String(Math.round(v*2)/2):Math.round(v))+' mm';
 
 function digest(d){
- const now=localNow(d.off).slice(0,13)+':00',ms=d.models.map(m=>({...m,ix:new Map(m.h.time.map((t,i)=>[t,i]))}));
+ const nowS=localNow(d.off),now=nowS.slice(0,13)+':00',ms=d.models.map(m=>({...m,ix:new Map(m.h.time.map((t,i)=>[t,i]))})),es=(d.ens||[]).map(e=>({...e,ix:new Map(e.time.map((t,i)=>[t,i]))}));
  const times=ms.reduce((a,m)=>m.h.time.length>a.length?m.h.time:a,[]),bi=new Map((d.best?.time||[]).map((t,i)=>[t,i]));
- const hours=times.map(t=>{const per=ms.map(m=>{const i=m.ix.get(t);if(i==null)return null;
-   const v={t:m.h.temperature_2m[i],mm:m.h.precipitation[i+1]??null,c:m.h.weather_code?.[i],g:m.h.wind_gusts_10m?.[i]};return v.t==null?null:v}); /* totals cover the hour before the stamp, so use the next stamp */
-  const mm=per.map(v=>v?.mm).filter(v=>v!=null),wet=mm.filter(v=>v>=WET).length,b=bi.get(t);
-  return {t,per,n:mm.length,wet,share:mm.length?wet/mm.length:0,mm:med(mm),temp:med(per.map(v=>v?.t)),gust:med(per.map(v=>v?.g)),kind:agreedKind(per.map(v=>v?.c),mm.length?wet/mm.length:0),
-   feels:b!=null?d.best.apparent_temperature[b]:null,day:b!=null?!!d.best.is_day[b]:+t.slice(11,13)>6&&+t.slice(11,13)<19}});
- const next=hours.filter(h=>h.t>=now&&h.n);
- const days=[...new Set(times.map(t=>t.slice(0,10)))].filter(x=>x>=now.slice(0,10)).slice(0,10).map(x=>{
-  const hs=hours.filter(h=>h.t.startsWith(x)),per=ms.map((m,k)=>{const v=hs.map(h=>h.per[k]).filter(Boolean),w=v.filter(z=>z.mm!=null);if(w.length<22)return null;return {id:m.id,hi:Math.max(...v.map(z=>z.t)),lo:Math.min(...v.map(z=>z.t)),mm:w.reduce((a,z)=>a+z.mm,0)}}).filter(Boolean);
-  const wet=per.filter(q=>q.mm>=DAYWET).length;const dc=hs.filter(h=>+h.t.slice(11,13)>=7&&+h.t.slice(11,13)<=20).flatMap(h=>h.per.map(v=>v?.c));
-  return {x,per,wet,hi:med(per.map(q=>q.hi)),lo:med(per.map(q=>q.lo)),mm:med(per.map(q=>q.mm)),kind:agreedKind(dc,per.length?wet/per.length:0)}}).filter(q=>q.per.length);
- return {now,ms,next,days}}
+ const mr=ms.map(m=>times.map(t=>{const i=m.ix.get(t);return i==null?null:m.h.precipitation[i+1]??null})); /* totals cover the hour before the stamp, so use the next stamp */
+ const er=es.map(e=>e.runs.map(a=>times.map(t=>{const i=e.ix.get(t);return i==null?null:a[i+1]??null})));
+ const groups=f=>[[4,mr.map(f)],...er.map(e=>[3,e.map(f)])];
+ const hours=times.map((t,i)=>{const at=k=>ms.map(m=>{const j=m.ix.get(t);return j==null?null:m.h[k]?.[j]??null}),mm=mr.map(a=>a[i]).filter(v=>v!=null),b=bi.get(t),o=odds(groups(a=>a[i]),WET,b!=null?d.best.precipitation_probability?.[b+1]:null);
+  return {i,t,n:mm.length,wet:mm.filter(v=>v>=WET).length,...o,temp:med(at('temperature_2m')),gust:med(at('wind_gusts_10m')),codes:at('weather_code'),kind:agreedKind(at('weather_code'),o.c>=.475?1:0),
+   feels:b!=null?d.best.apparent_temperature[b]:null,day:b!=null?!!d.best.is_day[b]:+t.slice(11,13)>6&&+t.slice(11,13)<19}}).filter(h=>h.n&&h.temp!=null);
+ const next=hours.filter(h=>h.t>=now);
+ const total=(a,len)=>f=>{let s=0,k=0;for(let i=a;i<a+len;i++)if(f[i]!=null){s+=f[i];k++}return k>=len*.9?s:null};
+ const period=(a,len)=>{const f=total(a,len),m=mr.map(f).filter(v=>v!=null);return{n:m.length,wet:m.filter(v=>v>=DAYWET).length,...odds(groups(f),DAYWET,null)}};
+ const days=[...new Set(times.map(t=>t.slice(0,10)))].filter(x=>x>=now.slice(0,10)).slice(0,10).map((x,k)=>{const a=times.indexOf(x+'T00:00'),hs=hours.filter(h=>h.t.startsWith(x));if(a<0||hs.length<20)return null;const u=k?0:+now.slice(11,13),p=period(a+u,24-u);if(!p.n)return null;
+  const per=ms.map(m=>{const v=hs.map(h=>m.h.temperature_2m[m.ix.get(h.t)]).filter(v=>v!=null);return v.length>=22?[Math.max(...v),Math.min(...v)]:null}).filter(Boolean),lit=hs.filter(h=>+h.t.slice(11,13)>=7&&+h.t.slice(11,13)<=20);
+  return{x,...p,hs,hi:med(per.map(v=>v[0])),lo:med(per.map(v=>v[1])),kind:agreedKind(lit.flatMap(h=>h.codes),p.c>=.475?1:0)}}).filter(Boolean);
+ const q=[];(d.q15?.time||[]).forEach((t,i)=>{if(t>nowS.slice(0,16)&&q.length<8&&d.q15.precipitation[i]!=null)q.push({t,mm:d.q15.precipitation[i]})});
+ const b=bi.get(now),y=b!=null&&b>=24&&d.best.temperature_2m?d.best.temperature_2m[b]-d.best.temperature_2m[b-24]:null;
+ return {now,nowS,next,days,q15:q.length==8?q:null,yest:y,d24:next[0]?period(next[0].i,24):null}}
 
-const hh=t=>t.slice(11,16),after=(t,n)=>String((+t.slice(11,13)+n)%24).padStart(2,'0')+':00';
+const hh=t=>t.slice(11,16);
 function dayWord(t,now){const a=t.slice(0,10),b=now.slice(0,10);return a==b?'':a==addD(b,1)?' tomorrow':' on '+fmt(a,{weekday:'long'})}
-function headline(z){const H=z.next.slice(0,24),f=H[0];if(!f)return['No hourly forecast available',''];const S=h=>h.kind=='snow'?'Snow':'Rain',at=h=>hh(h.t)=='00:00'?'midnight':hh(h.t)+dayWord(h.t,z.now);
- const said=h=>`${h.wet} of ${h.n} models ${h.wet==1?'expects':'expect'} it`;
- if(f.share>.5){const e=H.find(h=>h.share<=.5);return[e?`${S(f)} until about ${at(e)}`:`${S(f)} on and off for the next 24 hours`,`${said(f)} this hour.`]}
- const w=H.find(h=>h.share>.5);if(w)return[`${S(w)} likely from ${at(w)}`,said(w)+'.'];
- const m=H.reduce((a,h)=>h.share>a.share?h:a,f);
- if(m.share>=.34)return[`Rain possible around ${at(m)}`,`The models are split: ${m.wet} of ${m.n} expect it.`];
- if(m.wet)return['Probably dry for the next 24 hours',`Only ${m.wet} of ${m.n} models ${m.wet==1?'shows':'show'} rain, around ${at(m)}.`];
- const lo=Math.min(...H.map(h=>h.n));return['Dry for the next 24 hours',lo>1?'Every model agrees.':'Based on a single model.']}
-function walks(z){const parts=[['Morning',6,11],['Midday',11,16],['Evening',16,23]],out=[];
- for(const [n,a,b] of parts){const c=z.next.slice(0,24).filter(h=>{const q=+h.t.slice(11,13);return q>=a&&q<b});if(!c.length)continue;const day=c[0].t.slice(0,10),s=c.filter(h=>h.t.startsWith(day));
-  const cost=h=>{const f=h.feels??h.temp;return h.share*60+Math.min(h.mm||0,5)*8+Math.max(0,f-24)*3+Math.max(0,6-f)*1.2+Math.max(0,(h.gust||0)-35)*.6};
-  const h=s.reduce((p,q)=>cost(q)<cost(p)?q:p);out.push([h.t,n,h])}
- return out.sort((a,b)=>a[0]<b[0]?-1:1)}
+function headline(z){const H=z.next.slice(0,24),f=H[0],D=z.d24;if(!f||!D)return['No hourly forecast available',''];const S=h=>h.kind=='snow'?'Snow':'Rain',at=h=>hh(h.t)=='00:00'?'midnight':hh(h.t)+dayWord(h.t,z.now);
+ const all=`${pct(D.c)} chance of rain in the next 24 hours${D.c>=.25&&D.mm!=null?', most likely about '+amt(D.mm):''}.`,m=H.reduce((a,h)=>h.c>a.c?h:a,f);
+ if(f.c>=.475){const e=H.find(h=>h.c<.475);return[e?`${S(f)} until about ${at(e)}`:`${S(f)} on and off for the next 24 hours`,`Most likely about ${amt(D.mm)} in the next 24 hours.`]}
+ const w=H.find(h=>h.c>=.475);if(w)return[`${S(w)} likely from ${at(w)}`,all];
+ if(D.c>=.475)return[`Rain likely at some point, best guess ${at(m)}`,all];
+ if(D.c>=.25||m.c>=.25)return[`Rain possible around ${at(m)}`,all];
+ return[D.c<.1?'Dry for the next 24 hours':'Probably dry for the next 24 hours',all]}
+/* the dry remarks: original lines, never shown for storms */
+const QUIPS={rain:['The umbrella by the door is not decorative.','Your shoes would like a word.','The dog will assume this is your fault.','A fine day to have opinions about gutters.'],maybe:['The computers are arguing. Take the small umbrella.','Schrödinger’s puddle.','Hang the washing out only if you enjoy suspense.'],cold:['Layers. Plural.','Coffee is now a heating system.','Your hands will remember those gloves you left at home.'],hot:['Shade is a personality trait today.','The pavement is cooking. Don’t join it.','Move slowly and call it culture.'],dry:['Nothing to complain about. Do your best anyway.','Suspiciously pleasant.','No excuses available for skipping that walk.','The sky has filed no objections.'],grey:['Grey, in the tasteful sense.','The sun is working from home.','Flattering light, if you need a positive.']};
+function quip(z){const H=z.next.slice(0,14),D=z.d24;if(!store.get('quips',true)||!H.length||H.some(h=>h.kind=='storm'))return'';const fs=H.map(h=>h.feels??h.temp),k=D.c>=.475?'rain':D.c>=.25?'maybe':Math.max(...fs)>=30?'hot':Math.min(...fs)<=2?'cold':['cloud','fog'].includes(H[0].kind)?'grey':'dry',a=QUIPS[k];return a[(dt(z.now).getTime()/864e5|0)%a.length]}
 
 const WORD={clear:'Clear',part:'Partly cloudy',cloud:'Cloudy',fog:'Fog',storm:'Thunderstorms'};
 function words(h){if(h.kind=='rain')return h.mm>=4?'Heavy rain':h.mm>=1?'Rain':'Light rain';if(h.kind=='snow')return h.mm>=1.5?'Heavy snow':'Snow';return h.kind=='clear'&&h.day?'Sunny':WORD[h.kind]}
-let span=12;
-function drawHours(z){const H=z.next.slice(0,span);$('hours').innerHTML=H.map((h,i)=>{const w=[h.wet?`${h.wet} of ${h.n} expect rain`:'',h.gust>=40?`gusts ${r(h.gust)} km/h`:''].filter(Boolean).join(', ');
- return (i&&hh(h.t)=='00:00'?`<div class="hd">${fmt(h.t,{weekday:'long',day:'numeric',month:'long'})}</div>`:'')+`<div class="hr"><span>${i?hh(h.t):'Now'}</span>${icon(h.kind,h.day)}<div><b>${words(h)}</b>${w?`<span class="small">${w}</span>`:''}</div><div>${h.feels!=null?`<span class="f">${r(h.feels)}°</span><span class="small">feels like, actual ${r(h.temp)}°</span>`:`<span class="f">${r(h.temp)}°</span>`}</div></div>`}).join('');
- $('more').textContent=span==12?'Show 48 hours':'Show 12 hours';$('more').onclick=()=>{span=span==12?48:12;drawHours(z)}}
+const votes=o=>o.n==1?`1 model says ${o.wet?'rain':'dry'}`:`${o.wet} rain, ${o.n-o.wet} dry`;
+let view='day',sel=0,open=false,Z=null;
+function drawDay(){const z=Z;if(!z)return;if(sel>=z.days.length)sel=0;const D=sel?z.days[sel]:null,o=D||z.d24,H=D?D.hs:z.next.slice(0,24);
+ $('chips').innerHTML=z.days.map((q,i)=>`<button aria-pressed="${i==sel}">${i?fmt(q.x,{weekday:'short',day:'numeric'}):'Next 24h'}<span>${pct(i?q.c:z.d24.c)}</span></button>`).join('');[...$('chips').children].forEach((b,i)=>b.onclick=()=>{sel=i;open=false;const x=$('chips').scrollLeft;drawDay();$('chips').scrollLeft=x});
+ $('dt').textContent=D?fmt(D.x,{weekday:'long',day:'numeric',month:'long'}):'Next 24 hours';
+ $('odds').innerHTML=`<div class="big"><div><strong>${esc(pct(o.c))}</strong><span class="mute">chance of rain</span></div><div><strong>${o.mm==null?'0 mm':amt(o.mm)}</strong><span class="mute">${o.mm==null?'expected':`if it rains, likely ${amt(o.lo)==amt(o.hi)?'about that':amt(o.lo).replace(' mm','')+' to '+amt(o.hi)}`}</span></div></div>
+ <div class="split" role="img" aria-label="${o.wet} of ${o.n} models say rain">${Array.from({length:o.n},(_,i)=>`<i class="${i<o.wet?'on':''}"></i>`).join('')}</div><div class="keys"><b>${o.wet} ${o.wet==1?'model says':'models say'} rain</b><span>${o.n-o.wet} ${o.n-o.wet==1?'says':'say'} dry</span></div>`;
+ const q=!D&&z.q15;$('mins').hidden=!q;if(q){const on=.05,w=q.findIndex(v=>v.mm>=on),e=q.findIndex(v=>v.mm<on),mx=Math.max(.6,...q.map(v=>v.mm)),left=k=>Math.max(5,Math.round((Date.parse(q[k].t+'Z')-9e5-Date.parse(z.nowS.slice(0,16)+'Z'))/3e5)*5);
+  $('mins').innerHTML=`<b>${w<0?'No rain in the next 2 hours':w>0?`Rain may start in about ${left(w)} minutes`:e<0?'Rain for at least the next 2 hours':`Rain easing in about ${left(e)} minutes`}</b>`+(w<0?'':`<div class="bars">${q.map(v=>`<i style="height:${v.mm/mx*100}%"></i>`).join('')}</div><div class="bt"><span>Now</span><span>1 hour</span><span>2 hours</span></div>`)}
+ chart(H);
+ $('hours').innerHTML=(open?H:H.slice(0,12)).map((h,i)=>`<div class="hr"><span>${!D&&!i?'Now':hh(h.t)}</span>${icon(h.kind,h.day)}<div><b>${words(h)}</b><span class="small">${votes(h)}</span></div><div class="r ${h.c<.1?'low':'ch'}"><span class="f">${esc(pct(h.c))}</span><span class="small">${h.c>=.1&&h.mm!=null?amt(h.mm):''}</span></div><div class="r"><span class="f">${r(h.feels??h.temp)}°</span><span class="small">${h.feels!=null?'air '+r(h.temp)+'°':'air'}</span></div></div>`).join('');
+ $('more').hidden=H.length<=12;$('more').textContent=open?'Show 12 hours':'Show all '+H.length+' hours';$('more').onclick=()=>{open=!open;drawDay()}}
+function chart(H){const s=$('chart'),W=s.clientWidth;if(!W||H.length<2)return;const n=H.length,x=i=>14+(W-28)*(i+.5)/n,v=H.map(h=>h.feels??h.temp),lo=Math.min(...v),hi=Math.max(...v),y=t=>28+52*(1-(t-lo)/Math.max(4,hi-lo)),bw=(W-28)/n*.7;
+ s.setAttribute('viewBox',`0 0 ${W} 190`);s.setAttribute('aria-label',`Feels like from ${r(lo)} to ${r(hi)} degrees. Highest hourly rain chance ${pct(Math.max(...H.map(h=>h.c)))}.`);
+ s.innerHTML=`<path d="M14 166H${W-14}" stroke="var(--line)"/>`+H.map((h,i)=>{const b=Math.max(2,h.c*66);return`<rect x="${x(i)-bw/2}" y="${166-b}" width="${bw}" height="${b}" rx="${Math.min(3,b/2)}" fill="var(--rain)" opacity="${h.c<.1?.25:.35+h.c*.65}"/>`}).join('')+`<path d="${v.map((t,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(t).toFixed(1)).join('')}" fill="none" stroke="#f0a400" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`+H.map((h,i)=>i%4==1?`<text x="${x(i)}" y="${y(v[i])-10}" font-weight="700">${r(v[i])}°</text><text class="m" x="${x(i)}" y="184">${hh(h.t).slice(0,2)}</text>`:'').join('')}
+function drawTen(){const z=Z;if(!z)return;const lo=Math.min(...z.days.map(q=>q.lo)),hi=Math.max(...z.days.map(q=>q.hi)),sp=Math.max(1,hi-lo);
+ $('days').innerHTML=z.days.map((q,i)=>`<button><b>${i?fmt(q.x,{weekday:'short',day:'numeric'}):'Today'}</b>${icon(q.kind)}<div><span class="c ${q.c<.1?'low':''}">${esc(pct(q.c))}${q.c>=.1&&q.mm!=null?', '+amt(q.mm):''}</span><div class="small">${votes(q)}</div></div><div class="rng"><span>${r(q.lo)}°</span><div class="track"><i style="left:${(q.lo-lo)/sp*100}%;right:${(hi-q.hi)/sp*100}%"></i></div><span>${r(q.hi)}°</span></div></button>`).join('');
+ [...$('days').children].forEach((b,i)=>b.onclick=()=>{sel=i;open=false;setView('day');$('chips').children[i]?.scrollIntoView({inline:'center',block:'nearest'});document.querySelector('.seg').scrollIntoView()})}
+function setView(v){view=v;$('vday').hidden=v!='day';$('vten').hidden=v!='ten';$('bday').setAttribute('aria-pressed',v=='day');$('bten').setAttribute('aria-pressed',v=='ten');v=='day'?drawDay():drawTen()}
+$('bday').onclick=()=>setView('day');$('bten').onclick=()=>setView('ten');addEventListener('resize',()=>view=='day'&&drawDay());
+$('qb').onclick=()=>{store.set('quips',!store.get('quips',true));drawQuip()};function drawQuip(){$('qb').textContent=store.get('quips',true)?'Turn off the remarks':'Turn on the remarks';$('quip').textContent=Z?quip(Z):''}
 const SKY={clear:'#1f6fc4',part:'#2f6ea8',cloud:'#4a657f',fog:'#56687a',rain:'#33546f',snow:'#4a6c8e',storm:'#35324f'};
 function render(d,p,msg){
- const z=digest(d),f=z.next[0],name=id=>MODELS.find(m=>m[0]==id);
+ const z=Z=digest(d),f=z.next[0];
  $('place').textContent=p.name+' ▾';$('temp').textContent=r(d.cur?.temperature_2m??f?.temp)+'°';
  const fe=d.cur?.apparent_temperature??f?.feels,td=z.days[0];
  $('feels').textContent=(fe!=null?`Feels like ${r(fe)}°`:'')+(td?`${fe!=null?' · ':''}High ${r(td.hi)}°, low ${r(td.lo)}°`:'');
+ if(z.yest!=null){const y=Math.round(z.yest),e=document.createElement('div');e.textContent=y?`${Math.abs(y)}° ${y>0?'warmer':'colder'} than this time yesterday`:'About the same as this time yesterday';$('feels').append(e)}
  const k=f?.kind||'cloud',day=d.cur?!!d.cur.is_day:f?.day;$('pic').innerHTML=icon(k,day);
  const sky=day?SKY[k]:k=='clear'||k=='part'?'#16204a':'#222e42';document.documentElement.style.setProperty('--sky',sky);document.querySelector('[name=theme-color]').content=sky;
  [$('head').textContent,$('agree').textContent]=headline(z);
  const age=new Date(d.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('refresh').textContent='Updated '+age;
  $('note').hidden=!msg;$('note').textContent=msg||'';
- drawHours(z);
- const H=z.next.slice(0,36),dc=h=>hh(h.t)=='00:00'?' day':'';
- const cell=(h,v)=>v==null?`<td class="x${dc(h)}">·</td>`:`<td class="c${dc(h)}" ${v>=WET?`style="background:color-mix(in srgb,#1668c1 ${Math.min(100,40+v*18)|0}%,#9fd0ff);color:${v>=2.2?'#fff':'#08233f'}"`:''}>${v>=WET?(v<10?v.toFixed(1):Math.round(v)):''}</td>`;
- $('grid').innerHTML=`<tr><th></th>${H.map((h,i)=>`<td class="${dc(h)}">${i?hh(h.t)=='00:00'?fmt(h.t,{weekday:'short'}):hh(h.t).slice(0,2):'Now'}</td>`).join('')}</tr>
- <tr><th></th>${H.map(h=>`<td class="${dc(h)}">${icon(h.kind,h.day)}</td>`).join('')}</tr><tr><th>Temperature</th>${H.map(h=>`<td class="t${dc(h)}">${r(h.temp)}°</td>`).join('')}</tr><tr><th>Feels like</th>${H.map(h=>`<td class="${dc(h)}">${h.feels!=null?r(h.feels)+'°':'–'}</td>`).join('')}</tr>
- ${z.ms.map((m,i)=>`<tr><th>${name(m.id)[1]}</th>${H.map(h=>cell(h,h.per[i]?.mm)).join('')}</tr>`).join('')}
- <tr class="sum"><th>Expect rain</th>${H.map(h=>`<td class="${dc(h)}">${h.wet}/${h.n}</td>`).join('')}</tr><tr><th>Gusts, km/h</th>${H.map(h=>`<td class="${dc(h)}">${r(h.gust)}</td>`).join('')}</tr>`;
- $('walks').innerHTML=walks(z).map(([t,n,h])=>`<div class="walk"><span>${n}${dayWord(t,z.now)}</span><div><b>${t==z.now?'Now, until '+after(t,1):hh(t)+' to '+after(t,1)}</b><span class="mute">${h.wet?`${h.share>.5?'Take a coat: ':''}${h.wet} of ${h.n} models ${h.wet==1?'expects':'expect'} rain`:'Dry in '+(h.n==1?'the one model available':`all ${h.n} models`)}, ${r(h.temp)}°${h.feels!=null&&Math.abs(h.feels-h.temp)>=2?` (feels ${r(h.feels)}°)`:''}, gusts ${r(h.gust)} km/h${(h.feels??h.temp)>=30?'. Hot pavement risk for paws':''}</span></div></div>`).join('');
- const lo=Math.min(...z.days.map(q=>q.lo)),hi=Math.max(...z.days.map(q=>q.hi)),sp=Math.max(1,hi-lo);
- $('days').innerHTML=z.days.map((q,i)=>`<details><summary><b>${i?fmt(q.x,{weekday:'short',day:'numeric'}):'Today'}</b>${icon(q.kind)}<div><div class="pips">${q.per.map((_,j)=>`<i class="${j<q.wet?'on':''}"></i>`).join('')}</div><div class="small">${q.wet} of ${q.per.length} wet</div></div><div class="rng"><span>${r(q.lo)}°</span><div class="track"><i style="left:${(q.lo-lo)/sp*100}%;right:${(hi-q.hi)/sp*100}%"></i></div><span>${r(q.hi)}°</span></div></summary><div class="md">${q.per.map(m=>`<span>${name(m.id)[1]} <span class="mute">${name(m.id)[2]}</span></span><span>${m.mm<.1?'Dry':m.mm.toFixed(1)+' mm'}</span><span>${r(m.lo)}° / ${r(m.hi)}°</span>`).join('')}</div></details>`).join('');
- $('body').hidden=false}
+ $('body').hidden=false;drawQuip();setView(view)}
 
-const key=p=>'fc_'+p.lat.toFixed(3)+'_'+p.lon.toFixed(3);
+try{Object.keys(localStorage).filter(k=>k.startsWith('aw_fc_')).forEach(k=>localStorage.removeItem(k))}catch{}
+const key=p=>'fc2_'+p.lat.toFixed(3)+'_'+p.lon.toFixed(3);
 async function refresh(){const my=++token,p=places[cur];last=Date.now();const c=store.get(key(p),null);
  if(demo){render(sample(),p,'Sample data, not a real forecast.');return}
- if(c&&Date.now()-c.at<864e5)render(c,p);else{$('body').hidden=true;$('place').textContent=p.name+' ▾';$('temp').textContent='–';$('feels').textContent='Loading';$('head').textContent='Asking the forecast models';$('agree').textContent='';$('pic').innerHTML='';$('note').hidden=true}
+ if(c&&Date.now()-c.at<864e5)render(c,p);else{$('body').hidden=true;$('place').textContent=p.name+' ▾';$('temp').textContent='–';$('feels').textContent='Loading';$('head').textContent='Asking the forecast models';$('agree').textContent='';$('pic').innerHTML='';$('quip').textContent='';$('note').hidden=true;Z=null;sel=0}
  $('refresh').textContent='Updating';
  try{const d=await load(p);if(my!=token)return;store.set(key(p),d);render(d,p)}
  catch(e){if(my!=token)return;last=0;const why=/limit/i.test(e.message)?'Open-Meteo’s usage limit was reached. Try again later.':'Couldn’t reach Open-Meteo. Check your connection and tap Refresh.';
@@ -198,7 +218,9 @@ function sample(){const off=-new Date().getTimezoneOffset()*60,d0=localNow(off).
  const ids=MODELS.slice(0,6).map(m=>m[0]),T=i=>10+5*Math.sin((i%24-9)/24*6.283)+2*Math.sin(i/40);
  const models=ids.map((id,k)=>{const lim=[264,180,264,96,160,72][k],P=i=>{let v=0;for(const [c,w,a,s] of [[nowH+6,3,2.6,5],[nowH+31,2,.9,3],[92,6,3.5,6],[170,5,2,2]]){if(k>=s)continue;const x=(i-c-(k*7%5-2)*.6)/w;v+=Math.max(0,1-x*x)*a*(1+(k%3-1)*.35)}return Math.round(v*10)/10};
   return{id,h:{time,temperature_2m:time.map((_,i)=>i<lim?T(i)+(k-2.5)*.5:null),precipitation:time.map((_,i)=>i<lim?P(i):null),weather_code:time.map((_,i)=>i<lim?(P(i+1)>=.2?61:[1,2,3,2][(i/9|0)%4]):null),wind_gusts_10m:time.map((_,i)=>i<lim?18+10*Math.sin(i/11)+k:null)}}});
- return{at:Date.now(),off,models,best:{time,apparent_temperature:time.map((_,i)=>T(i)-2.4),is_day:time.map((_,i)=>+(i%24>7&&i%24<17))},cur:{temperature_2m:T(nowH),apparent_temperature:T(nowH)-2.4,is_day:+(nowH>7&&nowH<17)}}}
+ const rnd=k=>{const v=Math.sin(k*127.1+3)*43758.5;return v-Math.floor(v)},ens=[[51,264],[40,180]].map(([n,lim],e)=>({time,runs:Array.from({length:n},(_,k)=>{const on=rnd(k+e*60)<.72,sh=(rnd(k+7+e*60)-.5)*5,sc=.4+rnd(k+19)*1.4;return time.map((_,i)=>{if(i>=lim)return null;let v=0;for(const [c,w,a,p] of [[nowH+6,3,2.6,.8],[nowH+31,2,.9,.35],[92,6,3.5,.75],[170,5,2,.4]]){if(rnd(k*3+c)>p)continue;const x=(i-c-sh)/w;v+=Math.max(0,1-x*x)*a*sc}return Math.round(v*10)/10})})}));
+ const bt=[...Array.from({length:24},(_,i)=>addD(d0,-1)+'T'+String(i).padStart(2,'0')+':00'),...time],q0=Math.floor((Date.now()+off*1000)/9e5),qt=Array.from({length:12},(_,i)=>new Date((q0+i)*9e5).toISOString().slice(0,16));
+ return{at:Date.now(),off,models,ens,q15:{time:qt,precipitation:qt.map((_,i)=>[0,0,0,.1,.3,.5,.4,.2,.1,0,0,0][i])},best:{time:bt,temperature_2m:bt.map((_,i)=>T(i-24)-(i<24?3:0)),apparent_temperature:bt.map((_,i)=>T(i-24)-2.4),is_day:bt.map((_,i)=>+(i%24>7&&i%24<17))},cur:{temperature_2m:T(nowH),apparent_temperature:T(nowH)-2.4,is_day:+(nowH>7&&nowH<17)}}}
 
 /* places */
 async function find(q){const j=await getJSON(url('https://geocoding-api.open-meteo.com/v1/search',{name:q,count:6,language:'en'}));return(j.results||[]).map(x=>({name:x.name,sub:[x.admin1,x.country].filter((v,i,a)=>v&&v!=x.name&&a.indexOf(v)==i).join(', '),lat:x.latitude,lon:x.longitude}))}
@@ -221,9 +243,9 @@ async function tripData(t){const T=today(),end=addD(T,14),out={days:[],past:null
  if(from<=t.b){const sh=(s,n)=>{const d=dt(s);d.setUTCFullYear(d.getUTCFullYear()-n);return iso(d)};let n=1;while(sh(t.b,n)>addD(T,-8))n++;
   const rs=await Promise.allSettled([0,1,2,3,4].map(k=>getJSON(url('https://archive-api.open-meteo.com/v1/archive',{latitude:t.lat,longitude:t.lon,timezone:'auto',start_date:sh(from,n+k),end_date:sh(t.b,n+k),daily:DV}))));
   const ds=rs.filter(q=>q.value).map(q=>q.value.daily),hi=ds.flatMap(q=>q.temperature_2m_max).filter(v=>v!=null),lo=ds.flatMap(q=>q.temperature_2m_min).filter(v=>v!=null),mm=ds.flatMap(q=>q.precipitation_sum).filter(v=>v!=null),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-  if(hi.length)out.past={from,years:ds.length,hi:avg(hi),lo:avg(lo),wet:mm.filter(v=>v>=DAYWET).length/mm.length}}
+  if(hi.length)out.past={from,years:ds.length,hi:avg(hi),lo:avg(lo),wet:mm.filter(v=>v>=TRIPWET).length/mm.length}}
  if(!out.days.length&&!out.past)throw 0;return out}
-function pack(o){const hi=[...o.days.map(d=>d.hi),...(o.past?[o.past.hi]:[])],lo=[...o.days.map(d=>d.lo),...(o.past?[o.past.lo]:[])],mn=Math.min(...lo),mx=Math.max(...hi),wet=o.days.some(d=>d.mm>=DAYWET)||(o.past?.wet>.2),a=[];
+function pack(o){const hi=[...o.days.map(d=>d.hi),...(o.past?[o.past.hi]:[])],lo=[...o.days.map(d=>d.lo),...(o.past?[o.past.lo]:[])],mn=Math.min(...lo),mx=Math.max(...hi),wet=o.days.some(d=>d.mm>=TRIPWET)||(o.past?.wet>.2),a=[];
  a.push(mn<4?'a warm coat':mn<12?'a jacket and layers':mn<18?'a light layer':'light clothes');if(mx>=27&&mn<18)a.push('something for the heat');if(wet)a.push('a waterproof');return 'Pack '+(a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0])+'.'}
 function drawTrips(){trips=trips.filter(t=>t.b>=today());store.set('trips',trips);$('trips').replaceChildren(...trips.map((t,i)=>{const el=document.createElement('article');el.className='trip';const n=Math.round((dt(t.a)-dt(today()))/864e5);
  el.innerHTML=`<header><div><h2>${esc(t.name)}</h2><p class="mute">${fmt(t.a,{day:'numeric',month:'short'})} to ${fmt(t.b,{day:'numeric',month:'short',year:'numeric'})}${n>0?`, in ${n} day${n==1?'':'s'}`:', under way'}</p></div><button class="del" aria-label="Remove trip to ${esc(t.name)}">Remove</button></header><div class="out mute">Loading</div>`;
@@ -232,7 +254,7 @@ function drawTrips(){trips=trips.filter(t=>t.b>=today());store.set('trips',trips
  c.q.then(o=>{el.querySelector('.out').innerHTML=(o.days.length?`<div class="tdays">${o.days.map(d=>`<div>${fmt(d.x,{weekday:'short',day:'numeric'})}${icon(kind(d.c))}<b>${r(d.hi)}°</b> ${r(d.lo)}°<br>${d.mm>=.1?d.mm.toFixed(1)+' mm':'Dry'}</div>`).join('')}</div>`:'')+(o.past?`<p style="margin-top:8px">${o.days.length?`From ${fmt(o.past.from,{day:'numeric',month:'short'})}, typically`:'Typically'} ${r(o.past.lo)}° to ${r(o.past.hi)}°, with rain on about ${Math.round(o.past.wet*10)} days in 10. Based on the same dates in ${o.past.years} past year${o.past.years==1?'':'s'}, not a forecast.</p>`:'')+`<p style="margin-top:8px;color:var(--ink);font-weight:600">${pack(o)}</p>`}).catch(()=>{delete mem[k];el.querySelector('.out').textContent='Couldn’t load this trip. Reopen Trips to try again.'});
  return el}));if(!trips.length)$('trips').innerHTML='<p class="mute">No trips yet. Add one above.</p>'}
 
-function show(v){for(const n of['forecast','trips','places'])$('v-'+n).hidden=n!=v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);if(v=='trips')drawTrips();if(v=='places')drawPlaces();if(v=='forecast'&&!last)refresh()}
+function show(v){for(const n of['forecast','trips','places'])$('v-'+n).hidden=n!=v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);if(v=='trips')drawTrips();if(v=='places')drawPlaces();if(v=='forecast'){if(!last)refresh();else if(view=='day')drawDay()}}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));$('place').onclick=()=>show('places');$('refresh').onclick=()=>{demo=false;refresh()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!demo&&Date.now()-last>9e5)refresh()});
 $('ta').min=$('tb').min=today();$('ta').onchange=()=>{$('tb').min=$('ta').value;if($('tb').value<$('ta').value)$('tb').value=$('ta').value};
