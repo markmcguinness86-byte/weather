@@ -29,13 +29,12 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 #feels{font-size:15px;margin-bottom:12px}#pic svg{width:138px;height:138px;display:block}
 #head{font-size:30px;line-height:1.1;font-weight:700;text-wrap:balance}#agree{margin-top:8px;font-size:16px}
 #note{background:#0004;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:14px}#note button{text-decoration:underline;font-weight:700;padding:0 4px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:13px;padding:3px;margin-top:20px}.seg button{border-radius:10px;font-weight:700;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0002}
+#hero.slim .now,#hero.slim #feels,#hero.slim #head,#hero.slim #agree{display:none}#hero.slim{padding-bottom:14px}#back{color:var(--rain);font-weight:700;padding:0;margin-top:14px}
 #chips{display:flex;gap:6px;overflow-x:auto;margin:14px -18px 0;padding:0 18px;scrollbar-width:none}#chips button{flex:none;padding:4px 13px;border-radius:12px;background:var(--fill);font-size:14px;font-weight:600;line-height:1.25;min-height:50px}#chips button span{display:block;color:var(--rain);font-size:13px}#chips button[aria-pressed=true]{background:var(--rain);color:light-dark(#fff,#0b1622)}#chips button[aria-pressed=true] span{color:inherit}
 .big{display:flex;gap:28px;align-items:flex-start;margin:10px 0 16px}.big strong{font-size:50px;line-height:1;letter-spacing:-1px;display:block}.big>:first-child strong{color:var(--rain)}
 .split{display:flex;gap:3px;height:14px}.split i{border-radius:4px;background:var(--fill);border:1px solid var(--line)}.split i.on{background:var(--rain);border-color:var(--rain)}.split i{flex:1}.keys{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}.keys b{color:var(--rain)}
 #mins{margin-top:18px;background:var(--fill);border-radius:14px;padding:12px 14px}.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;align-items:end;height:52px;margin-top:10px}.bars i{background:var(--rain);border-radius:4px 4px 0 0;min-height:2px}.bt{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
 #chart{display:block;width:100%;height:190px;margin-top:22px}#chart text{fill:var(--ink);font-size:13px;text-anchor:middle}#chart .m{fill:var(--mute)}
-#quip{margin-top:10px;font-size:15px;opacity:.9}
 .hr{display:grid;grid-template-columns:44px 30px 1fr 54px 52px;gap:8px;align-items:center;border-top:1px solid var(--line);min-height:58px;padding:6px 0;font-variant-numeric:tabular-nums}.hr svg{width:30px;height:30px;display:block}.hr b{display:block;line-height:1.25}.hr .r{text-align:right}.hr .f{font-size:19px;font-weight:700;display:block;line-height:1.2}.ch{color:var(--rain)}.low{color:var(--mute)}
 #days button{width:100%;text-align:left;border-top:1px solid var(--line);display:grid;grid-template-columns:58px 28px 110px 1fr;align-items:center;gap:8px;min-height:60px;padding:6px 0;font-variant-numeric:tabular-nums}#days button>b{white-space:nowrap}#days svg{width:30px;height:30px;display:block}#days .c{font-weight:700;color:var(--rain);white-space:nowrap}#days .low{color:var(--mute)}
 .small{font-size:13px;color:var(--mute);line-height:1.2}
@@ -55,15 +54,14 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
  <div id="hero"><div class="wrap">
   <div class="top"><button id="place">Rome</button><button id="refresh">Refresh</button></div>
   <div class="now"><div id="temp">–</div><div id="pic"></div></div><div id="feels">Loading</div>
-  <h1 id="head" aria-live="polite">Asking the forecast models</h1><p id="agree"></p><p id="quip"></p><div id="note" hidden></div>
+  <h1 id="head" aria-live="polite">Asking the forecast models</h1><p id="agree"></p><div id="note" hidden></div>
  </div></div>
  <div class="wrap" id="body" hidden>
-  <div class="seg" role="group" aria-label="Forecast length"><button id="bday" aria-pressed="true">Day</button><button id="bten" aria-pressed="false">10 days</button></div>
-  <div id="vday"><div id="chips" role="group" aria-label="Choose a day"></div>
+  <div id="vday"><button id="back" hidden>‹ All 10 days</button><div id="chips" role="group" aria-label="Choose a day"></div>
    <section style="padding-top:22px"><h2 id="dt"></h2><div id="odds"></div><div id="mins" hidden></div><svg id="chart" role="img"></svg><p class="small" style="text-align:center">Line: feels like. Bars: chance of rain.</p></section>
    <section><h2>Hour by hour</h2><p class="sub">Chance and amount of rain, then feels-like temperature with air temperature below</p><div id="hours"></div><button class="btn alt" id="more" style="margin-top:12px"></button></section></div>
-  <div id="vten" hidden><section style="padding-top:22px"><h2>Next 10 days</h2><p class="sub">Tap a day to see it hour by hour. Today counts only the hours still to come.</p><div id="days"></div></section></div>
-  <footer><p>The rain chance is this app’s own estimate. It blends up to 91 ensemble runs from ECMWF and ICON with the individual models, and hasn’t been checked against past weather. A wet day means at least 0.5 mm.</p><p><button id="qb" style="text-decoration:underline"></button><p style="margin-top:8px">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combined and summarised here. Not for safety decisions: check official warnings in severe weather.</p></footer>
+  <div id="vten" hidden><section style="padding-top:22px"><h2>Next 10 Days</h2><p class="sub">Tap a day to see it hour by hour. Today counts only the hours still to come.</p><div id="days"></div></section></div>
+  <footer><p>The rain chance is this app’s own estimate. It blends up to 91 ensemble runs from ECMWF and ICON with the individual models, and hasn’t been checked against past weather. A wet day means at least 0.5 mm.</p><p style="margin-top:8px">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combined and summarised here. Not for safety decisions: check official warnings in severe weather.</p><p style="margin-top:8px">Version 4, 22 December 2026</p></footer>
  </div>
 </main>
 <main id="v-trips" class="page wrap" hidden>
@@ -73,11 +71,11 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
  <button class="btn">Find place</button></form><p id="tmsg" class="sub" role="status"></p><div id="tres"></div><div id="trips" style="margin-top:22px"></div>
 </main>
 <main id="v-places" class="page wrap" hidden>
- <h1>Places</h1><p class="sub">Saved only on this device</p>
+ <div class="top" style="padding-top:20px"><h1 style="padding:0">Places</h1><button id="done" class="btn" style="width:auto">Done</button></div><p class="sub">Tap one to see its forecast. Saved only on this device.</p>
  <form id="placeform"><label for="pq">Add a place</label><input id="pq" autocomplete="off" placeholder="Town or city" required><button class="btn" style="margin-top:10px">Search</button></form>
- <button class="btn alt" id="geo" style="margin-top:10px">Use my location</button><p id="pmsg" class="sub" role="status"></p><div id="pres"></div><div id="places" style="margin-top:22px"></div>
+ <button class="btn alt" id="geo" style="margin-top:10px">Use my location</button><p id="pmsg" class="sub" role="status"></p><div id="pres"></div><div id="places" style="margin-top:22px"></div><p class="small" style="padding:26px 0">Version 4, 22 December 2026</p>
 </main>
-<nav aria-label="Sections"><button data-v="forecast" aria-current="page">Forecast</button><button data-v="trips">Trips</button><button data-v="places">Places</button></nav>
+<nav aria-label="Sections"><button data-v="day" aria-current="page">24 Hours</button><button data-v="ten">Next 10 Days</button><button data-v="trips">Trips</button></nav>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -161,16 +159,12 @@ function headline(z){const H=z.next.slice(0,24),f=H[0],D=z.d24;if(!f||!D)return[
  if(D.c>=.475)return[`Rain likely at some point, best guess ${at(m)}`,all];
  if(D.c>=.25||m.c>=.25)return[`Rain possible around ${at(m)}`,all];
  return[D.c<.1?'Dry for the next 24 hours':'Probably dry for the next 24 hours',all]}
-/* the dry remarks: original lines, never shown for storms */
-const QUIPS={rain:['The umbrella by the door is not decorative.','Your shoes would like a word.','The dog will assume this is your fault.','A fine day to have opinions about gutters.'],maybe:['The computers are arguing. Take the small umbrella.','Schrödinger’s puddle.','Hang the washing out only if you enjoy suspense.'],cold:['Layers. Plural.','Coffee is now a heating system.','Your hands will remember those gloves you left at home.'],hot:['Shade is a personality trait today.','The pavement is cooking. Don’t join it.','Move slowly and call it culture.'],dry:['Nothing to complain about. Do your best anyway.','Suspiciously pleasant.','No excuses available for skipping that walk.','The sky has filed no objections.'],grey:['Grey, in the tasteful sense.','The sun is working from home.','Flattering light, if you need a positive.']};
-function quip(z){const H=z.next.slice(0,14),D=z.d24;if(!store.get('quips',true)||!H.length||H.some(h=>h.kind=='storm'))return'';const fs=H.map(h=>h.feels??h.temp),k=D.c>=.475?'rain':D.c>=.25?'maybe':Math.max(...fs)>=30?'hot':Math.min(...fs)<=2?'cold':['cloud','fog'].includes(H[0].kind)?'grey':'dry',a=QUIPS[k];return a[(dt(z.now).getTime()/864e5|0)%a.length]}
-
 const WORD={clear:'Clear',part:'Partly cloudy',cloud:'Cloudy',fog:'Fog',storm:'Thunderstorms'};
 function words(h){if(h.kind=='rain')return h.mm>=4?'Heavy rain':h.mm>=1?'Rain':'Light rain';if(h.kind=='snow')return h.mm>=1.5?'Heavy snow':'Snow';return h.kind=='clear'&&h.day?'Sunny':WORD[h.kind]}
 const votes=o=>o.n==1?`1 model says ${o.wet?'rain':'dry'}`:`${o.wet} rain, ${o.n-o.wet} dry`;
 let view='day',sel=0,open=false,Z=null;
 function drawDay(){const z=Z;if(!z)return;if(sel>=z.days.length)sel=0;const D=sel?z.days[sel]:null,o=D||z.d24,H=D?D.hs:z.next.slice(0,24);
- $('chips').innerHTML=z.days.map((q,i)=>`<button aria-pressed="${i==sel}">${i?fmt(q.x,{weekday:'short',day:'numeric'}):'Next 24h'}<span>${pct(i?q.c:z.d24.c)}</span></button>`).join('');[...$('chips').children].forEach((b,i)=>b.onclick=()=>{sel=i;open=false;const x=$('chips').scrollLeft;drawDay();$('chips').scrollLeft=x});
+ $('chips').hidden=$('back').hidden=!sel;$('chips').innerHTML=z.days.map((q,i)=>!i?'':`<button aria-pressed="${i==sel}">${fmt(q.x,{weekday:'short',day:'numeric'})}<span>${esc(pct(q.c))}</span></button>`).join('');[...$('chips').children].forEach((b,i)=>b.onclick=()=>{sel=i+1;open=false;const x=$('chips').scrollLeft;drawDay();$('chips').scrollLeft=x});
  $('dt').textContent=D?fmt(D.x,{weekday:'long',day:'numeric',month:'long'}):'Next 24 hours';
  $('odds').innerHTML=`<div class="big"><div><strong>${esc(pct(o.c))}</strong><span class="mute">chance of rain</span></div><div><strong>${o.mm==null?'0 mm':amt(o.mm)}</strong><span class="mute">${o.mm==null?'expected':`if it rains, likely ${amt(o.lo)==amt(o.hi)?'about that':amt(o.lo).replace(' mm','')+' to '+amt(o.hi)}`}</span></div></div>
  <div class="split" role="img" aria-label="${o.wet} of ${o.n} models say rain">${Array.from({length:o.n},(_,i)=>`<i class="${i<o.wet?'on':''}"></i>`).join('')}</div><div class="keys"><b>${o.wet} ${o.wet==1?'model says':'models say'} rain</b><span>${o.n-o.wet} ${o.n-o.wet==1?'says':'say'} dry</span></div>`;
@@ -184,10 +178,9 @@ function chart(H){const s=$('chart'),W=s.clientWidth;if(!W||H.length<2)return;co
  s.innerHTML=`<path d="M14 166H${W-14}" stroke="var(--line)"/>`+H.map((h,i)=>{const b=Math.max(2,h.c*66);return`<rect x="${x(i)-bw/2}" y="${166-b}" width="${bw}" height="${b}" rx="${Math.min(3,b/2)}" fill="var(--rain)" opacity="${h.c<.1?.25:.35+h.c*.65}"/>`}).join('')+`<path d="${v.map((t,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(t).toFixed(1)).join('')}" fill="none" stroke="#f0a400" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`+H.map((h,i)=>i%4==1?`<text x="${x(i)}" y="${y(v[i])-10}" font-weight="700">${r(v[i])}°</text><text class="m" x="${x(i)}" y="184">${hh(h.t).slice(0,2)}</text>`:'').join('')}
 function drawTen(){const z=Z;if(!z)return;const lo=Math.min(...z.days.map(q=>q.lo)),hi=Math.max(...z.days.map(q=>q.hi)),sp=Math.max(1,hi-lo);
  $('days').innerHTML=z.days.map((q,i)=>`<button><b>${i?fmt(q.x,{weekday:'short',day:'numeric'}):'Today'}</b>${icon(q.kind)}<div><span class="c ${q.c<.1?'low':''}">${esc(pct(q.c))}${q.c>=.1&&q.mm!=null?', '+amt(q.mm):''}</span><div class="small">${votes(q)}</div></div><div class="rng"><span>${r(q.lo)}°</span><div class="track"><i style="left:${(q.lo-lo)/sp*100}%;right:${(hi-q.hi)/sp*100}%"></i></div><span>${r(q.hi)}°</span></div></button>`).join('');
- [...$('days').children].forEach((b,i)=>b.onclick=()=>{sel=i;open=false;setView('day');$('chips').children[i]?.scrollIntoView({inline:'center',block:'nearest'});document.querySelector('.seg').scrollIntoView()})}
-function setView(v){view=v;$('vday').hidden=v!='day';$('vten').hidden=v!='ten';$('bday').setAttribute('aria-pressed',v=='day');$('bten').setAttribute('aria-pressed',v=='ten');v=='day'?drawDay():drawTen()}
-$('bday').onclick=()=>setView('day');$('bten').onclick=()=>setView('ten');addEventListener('resize',()=>view=='day'&&drawDay());
-$('qb').onclick=()=>{store.set('quips',!store.get('quips',true));drawQuip()};function drawQuip(){$('qb').textContent=store.get('quips',true)?'Turn off the remarks':'Turn on the remarks';$('quip').textContent=Z?quip(Z):''}
+ [...$('days').children].forEach((b,i)=>b.onclick=()=>{if(!i)return show('day');sel=i;open=false;setView('day');scrollTo(0,0);const c=$('chips').children[i-1];if(c)$('chips').scrollLeft=c.offsetLeft-90})}
+function setView(v){view=v;$('vday').hidden=v!='day';$('vten').hidden=v!='ten';$('hero').classList.toggle('slim',v=='ten'||sel>0);v=='day'?drawDay():drawTen()}
+$('back').onclick=()=>{sel=0;setView('ten');scrollTo(0,0)};addEventListener('resize',()=>view=='day'&&drawDay());
 const SKY={clear:'#1f6fc4',part:'#2f6ea8',cloud:'#4a657f',fog:'#56687a',rain:'#33546f',snow:'#4a6c8e',storm:'#35324f'};
 function render(d,p,msg){
  const z=Z=digest(d),f=z.next[0];
@@ -200,13 +193,13 @@ function render(d,p,msg){
  [$('head').textContent,$('agree').textContent]=headline(z);
  const age=new Date(d.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('refresh').textContent='Updated '+age;
  $('note').hidden=!msg;$('note').textContent=msg||'';
- $('body').hidden=false;drawQuip();setView(view)}
+ $('body').hidden=false;setView(view)}
 
 try{Object.keys(localStorage).filter(k=>k.startsWith('aw_fc_')).forEach(k=>localStorage.removeItem(k))}catch{}
 const key=p=>'fc2_'+p.lat.toFixed(3)+'_'+p.lon.toFixed(3);
 async function refresh(){const my=++token,p=places[cur];last=Date.now();const c=store.get(key(p),null);
  if(demo){render(sample(),p,'Sample data, not a real forecast.');return}
- if(c&&Date.now()-c.at<864e5)render(c,p);else{$('body').hidden=true;$('place').textContent=p.name+' ▾';$('temp').textContent='–';$('feels').textContent='Loading';$('head').textContent='Asking the forecast models';$('agree').textContent='';$('pic').innerHTML='';$('quip').textContent='';$('note').hidden=true;Z=null;sel=0}
+ if(c&&Date.now()-c.at<864e5)render(c,p);else{$('body').hidden=true;$('place').textContent=p.name+' ▾';$('temp').textContent='–';$('feels').textContent='Loading';$('head').textContent='Asking the forecast models';$('agree').textContent='';$('pic').innerHTML='';$('note').hidden=true;Z=null;sel=0}
  $('refresh').textContent='Updating';
  try{const d=await load(p);if(my!=token)return;store.set(key(p),d);render(d,p)}
  catch(e){if(my!=token)return;last=0;const why=/limit/i.test(e.message)?'Open-Meteo’s usage limit was reached. Try again later.':'Couldn’t reach Open-Meteo. Check your connection and tap Refresh.';
@@ -226,8 +219,8 @@ function sample(){const off=-new Date().getTimezoneOffset()*60,d0=localNow(off).
 async function find(q){const j=await getJSON(url('https://geocoding-api.open-meteo.com/v1/search',{name:q,count:6,language:'en'}));return(j.results||[]).map(x=>({name:x.name,sub:[x.admin1,x.country].filter((v,i,a)=>v&&v!=x.name&&a.indexOf(v)==i).join(', '),lat:x.latitude,lon:x.longitude}))}
 function list(el,items,go,del,label){el.replaceChildren(...items.map((p,i)=>{const d=document.createElement('div');d.className='row';d.innerHTML=`<button class="go"><b>${esc(p.name)}</b><span class="mute">${esc(p.sub||'')}</span></button>`;d.firstChild.onclick=()=>go(p,i);
  if(del){const x=document.createElement('button');x.className='del';x.textContent=label||'Remove';x.setAttribute('aria-label','Remove '+p.name);x.onclick=()=>del(i);d.append(x)}return d}))}
-function drawPlaces(){list($('places'),places,(p,i)=>{cur=i;store.set('cur',i);show('forecast');refresh()},places.length>1?i=>{places.splice(i,1);if(i<cur||cur>=places.length)cur=Math.max(0,cur-1);store.set('places',places);store.set('cur',cur);drawPlaces();last=0}:null)}
-function addPlace(p){let i=places.findIndex(q=>Math.abs(q.lat-p.lat)<.01&&Math.abs(q.lon-p.lon)<.01);if(i<0){places.push(p);i=places.length-1}cur=i;store.set('places',places);store.set('cur',i);$('pres').replaceChildren();$('pq').value='';$('pmsg').textContent='';drawPlaces();show('forecast');refresh()}
+function drawPlaces(){list($('places'),places,(p,i)=>{cur=i;store.set('cur',i);show(tab=='ten'?'ten':'day');refresh()},places.length>1?i=>{places.splice(i,1);if(i<cur||cur>=places.length)cur=Math.max(0,cur-1);store.set('places',places);store.set('cur',cur);drawPlaces();last=0}:null)}
+function addPlace(p){let i=places.findIndex(q=>Math.abs(q.lat-p.lat)<.01&&Math.abs(q.lon-p.lon)<.01);if(i<0){places.push(p);i=places.length-1}cur=i;store.set('places',places);store.set('cur',i);$('pres').replaceChildren();$('pq').value='';$('pmsg').textContent='';drawPlaces();show(tab=='ten'?'ten':'day');refresh()}
 async function search(q,msg,out,go){msg.textContent='Searching';out.replaceChildren();try{const a=await find(q);msg.textContent=a.length?'Choose one:':'No match. Try the nearest larger town.';list(out,a,go)}catch{msg.textContent='Search isn’t available right now. Check your connection.'}}
 $('placeform').onsubmit=e=>{e.preventDefault();search($('pq').value.trim(),$('pmsg'),$('pres'),addPlace)};
 $('geo').onclick=()=>{if(!navigator.geolocation){$('pmsg').textContent='Location isn’t available here.';return}$('pmsg').textContent='Finding you';navigator.geolocation.getCurrentPosition(g=>{places=places.filter(p=>p.name!='My location');addPlace({name:'My location',sub:'Saved when you tapped the button',lat:+g.coords.latitude.toFixed(3),lon:+g.coords.longitude.toFixed(3)})},()=>{$('pmsg').textContent='Location was refused or timed out. Search for a place instead.'},{timeout:12000,maximumAge:3e5})};
@@ -254,8 +247,9 @@ function drawTrips(){trips=trips.filter(t=>t.b>=today());store.set('trips',trips
  c.q.then(o=>{el.querySelector('.out').innerHTML=(o.days.length?`<div class="tdays">${o.days.map(d=>`<div>${fmt(d.x,{weekday:'short',day:'numeric'})}${icon(kind(d.c))}<b>${r(d.hi)}°</b> ${r(d.lo)}°<br>${d.mm>=.1?d.mm.toFixed(1)+' mm':'Dry'}</div>`).join('')}</div>`:'')+(o.past?`<p style="margin-top:8px">${o.days.length?`From ${fmt(o.past.from,{day:'numeric',month:'short'})}, typically`:'Typically'} ${r(o.past.lo)}° to ${r(o.past.hi)}°, with rain on about ${Math.round(o.past.wet*10)} days in 10. Based on the same dates in ${o.past.years} past year${o.past.years==1?'':'s'}, not a forecast.</p>`:'')+`<p style="margin-top:8px;color:var(--ink);font-weight:600">${pack(o)}</p>`}).catch(()=>{delete mem[k];el.querySelector('.out').textContent='Couldn’t load this trip. Reopen Trips to try again.'});
  return el}));if(!trips.length)$('trips').innerHTML='<p class="mute">No trips yet. Add one above.</p>'}
 
-function show(v){for(const n of['forecast','trips','places'])$('v-'+n).hidden=n!=v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);if(v=='trips')drawTrips();if(v=='places')drawPlaces();if(v=='forecast'){if(!last)refresh();else if(view=='day')drawDay()}}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));$('place').onclick=()=>show('places');$('refresh').onclick=()=>{demo=false;refresh()};
+let tab='day';
+function show(v){const f=v=='day'||v=='ten';for(const n of['forecast','trips','places'])$('v-'+n).hidden=n!=(f?'forecast':v);if(v!='places')tab=v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);if(v=='trips')drawTrips();if(v=='places')drawPlaces();if(f){sel=0;open=false;setView(v);if(!last)refresh()}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));$('place').onclick=()=>show('places');$('done').onclick=()=>show(tab=='trips'?'day':tab);$('refresh').onclick=()=>{demo=false;refresh()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!demo&&Date.now()-last>9e5)refresh()});
 $('ta').min=$('tb').min=today();$('ta').onchange=()=>{$('tb').min=$('ta').value;if($('tb').value<$('ta').value)$('tb').value=$('ta').value};
 refresh();
