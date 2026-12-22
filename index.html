@@ -32,7 +32,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 #note{background:#0004;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:14px}#note button{text-decoration:underline;font-weight:700;padding:0 4px}
 #hero.slim .now{display:none}#hero.slim{padding-bottom:20px}#back{color:var(--rain);font-weight:700;padding:0;margin-top:14px}
 #chips{display:flex;gap:6px;overflow-x:auto;margin:14px -18px 0;padding:0 18px;scrollbar-width:none}#chips button{flex:none;padding:4px 13px;border-radius:12px;background:var(--fill);font-size:14px;font-weight:600;line-height:1.25;min-height:50px}#chips button span{display:block;color:var(--rain);font-size:13px}#chips button[aria-pressed=true]{background:var(--rain);color:light-dark(#fff,#0b1622)}#chips button[aria-pressed=true] span{color:inherit}
-.big{display:flex;gap:28px;align-items:flex-start;margin:10px 0 16px}.big strong{font-size:50px;line-height:1;letter-spacing:-1px;display:block}.big>:first-child strong{color:var(--rain)}.big>:first-child{flex:none}.big .w{font-size:32px;line-height:50px;letter-spacing:-.5px}
+.big{display:flex;gap:28px;align-items:flex-start;margin:10px 0 16px}.big strong{font-size:50px;line-height:1;letter-spacing:-1px;display:block}.big>:first-child strong{color:var(--rain)}.big>:first-child{flex:none}.big .say{font-size:19px;line-height:1.3;font-weight:600;align-self:center;text-wrap:balance}
 .split{display:flex;gap:3px;height:14px}.split i{border-radius:4px;background:var(--fill);border:1px solid var(--line)}.split i.on{background:var(--rain);border-color:var(--rain)}.split i{flex:1}.keys{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}.keys b{color:var(--rain)}
 #mins{margin-top:18px;background:var(--fill);border-radius:14px;padding:12px 14px}.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;align-items:end;height:52px;margin-top:10px}.bars i{background:var(--rain);border-radius:4px 4px 0 0;min-height:2px}.bt{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
 #chart{display:block;width:100%;height:190px;margin-top:22px}#chart text{fill:var(--ink);font-size:13px;text-anchor:middle}#chart .m{fill:var(--mute)}
@@ -61,9 +61,9 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
  <div class="wrap" id="body" hidden>
   <div id="vday"><button id="back" hidden>‹ All 10 days</button><div id="chips" role="group" aria-label="Choose a day"></div>
    <section style="padding-top:22px"><h2 id="dt"></h2><div id="odds"></div><div id="mins" hidden></div><svg id="chart" role="img"></svg><p class="small" style="text-align:center">Line: feels like. Bars: chance of rain.</p></section>
-   <section><h2>Hour by hour</h2><p class="sub key">Each dot is a weather model: <i class="on"></i> says rain, <i></i> says dry.</p><div id="hours"></div><button class="btn alt" id="more" style="margin-top:12px"></button></section></div>
+   <section><h2>Hour by hour</h2><p id="far" class="sub" style="margin-bottom:0" hidden>A rough guide only: exact hours aren’t reliable this far ahead.</p><p class="sub key">Each dot is a weather model: <i class="on"></i> says rain, <i></i> says dry.</p><div id="hours"></div><button class="btn alt" id="more" style="margin-top:12px"></button></section></div>
   <div id="vten" hidden><section style="padding-top:22px"><p class="sub key" style="margin-top:0">Tap a day for the hours. Each dot is a weather model: <i class="on"></i> says rain, <i></i> says dry.</p><div id="days"></div></section></div>
-  <footer><p style="margin-bottom:8px">Every temperature is how it will feel, not the thermometer reading.</p><p>The rain chance is this app’s own estimate. It blends up to 91 ensemble runs from ECMWF and ICON with the individual models, and hasn’t been checked against past weather. Totals for a day: a few drops is under 1 mm, a little is under 4, a fair bit is under 10, a lot is under 25, and a soaking is more. Today counts only the hours still to come.</p><p style="margin-top:8px">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combined and summarised here. Not for safety decisions: check official warnings in severe weather.</p><p style="margin-top:8px">Version 7, 22 December 2026</p></footer>
+  <footer><p style="margin-bottom:8px">Every temperature is how it will feel, not the thermometer reading.</p><p>The rain chance is this app’s own estimate. It blends up to 91 ensemble runs from ECMWF and ICON with the individual models, and hasn’t been checked against past weather. Totals for a day: a few drops is under 1 mm, a little is under 4, a fair bit is under 10, a lot is under 25, and a soaking is more. Today counts only the hours still to come.</p><p style="margin-top:8px">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combined and summarised here. Not for safety decisions: check official warnings in severe weather.</p><p style="margin-top:8px">Version 9, 22 December 2026</p></footer>
  </div>
 </main>
 <main id="v-trips" class="page wrap" hidden>
@@ -75,7 +75,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 <main id="v-places" class="page wrap" hidden>
  <div class="top" style="padding-top:20px"><h1 style="padding:0">Places</h1><button id="done" class="btn" style="width:auto">Done</button></div><p class="sub">Tap one to see its forecast. Saved only on this device.</p>
  <form id="placeform"><label for="pq">Add a place</label><input id="pq" autocomplete="off" placeholder="Town or city" required><button class="btn" style="margin-top:10px">Search</button></form>
- <button class="btn alt" id="geo" style="margin-top:10px">Use my location</button><p id="pmsg" class="sub" role="status"></p><div id="pres"></div><div id="places" style="margin-top:22px"></div><p class="small" style="padding:26px 0">Version 7, 22 December 2026</p>
+ <button class="btn alt" id="geo" style="margin-top:10px">Use my location</button><p id="pmsg" class="sub" role="status"></p><div id="pres"></div><div id="places" style="margin-top:22px"></div><p class="small" style="padding:26px 0">Version 9, 22 December 2026</p>
 </main>
 <nav aria-label="Sections"><button data-v="day" aria-current="page">24 Hours</button><button data-v="ten">Next 10 Days</button><button data-v="trips">Trips</button></nav>
 <script>
@@ -124,17 +124,20 @@ async function load(p){
  const ens=[e1,e2].filter(e=>e.value?.hourly).map(e=>{const h=e.value.hourly;return{time:h.time,runs:Object.keys(h).filter(k=>/^precipitation(_member\d+)?$/.test(k)).map(k=>h[k]).filter(a=>a.some(v=>v!=null))}}).filter(e=>e.runs.length);
  return {at:Date.now(),off:ok.utc_offset_seconds,cur:b.value?.current||null,best:b.value?.hourly||null,q15:q15.value?.minutely_15||null,ens,models}}
 
-/* Every model and ensemble run is a scenario with a weight: 4 parts for the individual models together, 3 for each ensemble.
+/* Every model and ensemble run is a scenario with a weight: 4 parts for the individual models together (less when few reach that day), 3 for each ensemble.
    Chance = weight of the wet scenarios. Amount = weighted middle of the wet ones, so it means "if it rains". */
-function odds(groups,thr,prob){const S=groups.flatMap(([w,v])=>{v=v.filter(x=>x!=null);return v.map(x=>({x,w:w/v.length}))}),W=S.reduce((a,z)=>a+z.w,0);if(!W)return{c:null,mm:null,lo:null,hi:null};
+function odds(groups,thr,prob){const S=groups.flatMap(([w,v])=>{v=v.filter(x=>x!=null);return v.map(x=>({x,w:w/v.length}))}),W=S.reduce((a,z)=>a+z.w,0);if(!W)return{c:null,mm:null,mlo:null,mhi:null};
  const wet=S.filter(z=>z.x>=thr).sort((a,b)=>a.x-b.x),ww=wet.reduce((a,z)=>a+z.w,0);let c=ww/W;
  const n=groups[0][1].filter(x=>x!=null).length;if(!groups.slice(1).some(g=>g[1].some(x=>x!=null)))c=prob!=null?(c+prob/100)/2:(c*n+.5)/(n+1);
- const q=p=>{let a=0;for(const z of wet){a+=z.w;if(a>=p*ww-1e-9)return z.x}return null};return{c:Math.min(.98,Math.max(.02,c)),mm:q(.5),lo:q(.2),hi:q(.8)}}
+ const q=p=>{let a=0;for(const z of wet){a+=z.w;if(a>=p*ww-1e-9)return z.x}return null};return{c:Math.min(.98,Math.max(.02,c)),mm:q(.5),mlo:q(.2),mhi:q(.8)}}
 const pct=c=>c==null?'–':c<.05?'<5%':c>.95?'>95%':Math.round(c*20)*5+'%';
 const hh=t=>t.slice(11,16);
 /* plain words for amounts: totals for a day, rates for an hour */
 const lots=v=>v==null?'none':v<1?'a few drops':v<4?'a little':v<10?'a fair bit':v<25?'a lot':'a soaking',rate=v=>v==null?'':v<.5?'Light':v<4?'Steady':v<10?'Heavy':'Downpour',cap=t=>t[0].toUpperCase()+t.slice(1);
 const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1),clock=t=>hh(t)=='00:00'?'midnight':hh(t)=='12:00'?'midday':hh(t);
+const wetly=v=>{const a=lots(v);return a=='a little'?'a little rain':a=='a fair bit'||a=='a lot'?a+' of rain':a};
+function saySum(o){if(o.c<.05||o.mm==null)return'No rain expected.';if(o.c<.1)return'Rain is unlikely.';const m=lots(o.mm),lo=lots(o.mlo),hi=lots(o.mhi);if(o.c<.475)return`If it does rain, expect ${m}.`;
+ return`Expect ${wetly(o.mm)}${lo!=m&&hi!=m?`, though it could be ${lo} or even ${hi}`:lo!=m?`, or at least ${lo}`:hi!=m?`, maybe ${hi}`:''}.`}
 const pips=o=>`<span class="pips" role="img" aria-label="${o.wet} of ${o.n} models say rain">${Array.from({length:o.n},(_,i)=>`<i class="${i<o.wet?'on':''}"></i>`).join('')}</span>`;
 /* hourly summary: rain first, then sky, feel and wind */
 function sayHours(H,D){if(!H.length)return{head:'No hourly forecast available',sub:'',stats:[]};const runs=[];H.forEach((h,i)=>{if(h.c>=.475){const l=runs.at(-1);l&&l.b==i-1?l.b=i:runs.push({a:i,b:i})}});
@@ -148,6 +151,10 @@ function sayHours(H,D){if(!H.length)return{head:'No hourly forecast available',s
  const F=h=>h.feels??h.temp,near=h=>h==H[0]&&H[0].t==Z?.next[0]?.t?'now':clock(h.t),mn=H.reduce((a,h)=>F(h)<F(a)?h:a),mx=H.reduce((a,h)=>F(h)>F(a)?h:a);
  const g=H.reduce((a,h)=>(h.gust||0)>(a.gust||0)?h:a);if(g.gust>=40)out.push(`${g.gust>=60?'Very windy':'Windy'}, with gusts up to ${Math.round(g.gust/5)*5} km/h around ${clock(g.t)}.`);
  return{head:rain.slice(0,-1),sub:out.join(' '),stats:[['Warmest',r(F(mx))+'°',near(mx)],['Coldest',r(F(mn))+'°',near(mn)]]}}
+/* day 6 onwards: no exact hours */
+const FAR=5;
+function sayFar(D){const F=h=>h.feels??h.temp,mn=D.hs.reduce((a,h)=>F(h)<F(a)?h:a),mx=D.hs.reduce((a,h)=>F(h)>F(a)?h:a),part=h=>{const n=+h.t.slice(11,13);return n<6?'overnight':n<12?'morning':n<18?'afternoon':'evening'},snow=D.kind=='snow',wet=D.c>=.475;
+ return{head:wet?(snow?'Snow likely':D.mm>=4?'A wet day likely':'Some rain likely'):D.c>=.25?'Rain possible':D.c>=.1?'Probably dry':'Likely dry',sub:wet||D.c>=.25?'Too far ahead to say what time.':{clear:'Mostly sunny.',part:'Partly cloudy.',cloud:'Mostly cloudy.',fog:'Foggy at times.'}[D.kind]||'',stats:[['Warmest',r(F(mx))+'°',part(mx)],['Coldest',r(F(mn))+'°',part(mn)]]}}
 /* 10-day summary */
 function sayDays(D){const nm=q=>{const i=D.indexOf(q);return i==0?'today':i==1?'tomorrow':fmt(q.x,i<7?{weekday:'long'}:{weekday:'long',day:'numeric'})},on=q=>(D.indexOf(q)<2?'':'on ')+nm(q);
  const wet=D.filter(q=>q.c>=.475),may=D.filter(q=>q.c>=.25&&q.c<.475),big=wet.reduce((a,q)=>(q.mm||0)>(a?.mm||0)?q:a,null),W=wet.length&&wet.every(q=>q.kind=='snow')?'Snow':'Rain',L=a=>{const x=a.map(nm);return(D.indexOf(a[0])<2?'':'on ')+join(x)};
@@ -162,7 +169,7 @@ function digest(d){
  const times=ms.reduce((a,m)=>m.h.time.length>a.length?m.h.time:a,[]),bi=new Map((d.best?.time||[]).map((t,i)=>[t,i]));
  const mr=ms.map(m=>times.map(t=>{const i=m.ix.get(t);return i==null?null:m.h.precipitation[i+1]??null})); /* totals cover the hour before the stamp, so use the next stamp */
  const er=es.map(e=>e.runs.map(a=>times.map(t=>{const i=e.ix.get(t);return i==null?null:a[i+1]??null})));
- const groups=f=>[[4,mr.map(f)],...er.map(e=>[3,e.map(f)])];
+ const groups=f=>{const v=mr.map(f);return[[4*Math.min(1,v.filter(x=>x!=null).length/5),v],...er.map(e=>[3,e.map(f)])]}; /* models lose weight when fewer than 5 reach that far */
  const hours=times.map((t,i)=>{const at=k=>ms.map(m=>{const j=m.ix.get(t);return j==null?null:m.h[k]?.[j]??null}),mm=mr.map(a=>a[i]).filter(v=>v!=null),b=bi.get(t),o=odds(groups(a=>a[i]),WET,b!=null?d.best.precipitation_probability?.[b+1]:null);
   return {i,t,n:mm.length,wet:mm.filter(v=>v>=WET).length,...o,temp:med(at('temperature_2m')),gust:med(at('wind_gusts_10m')),codes:at('weather_code'),kind:agreedKind(at('weather_code'),o.c>=.475?1:0),
    feels:b!=null?d.best.apparent_temperature[b]:null,day:b!=null?!!d.best.is_day[b]:+t.slice(11,13)>6&&+t.slice(11,13)<19}}).filter(h=>h.n&&h.temp!=null);
@@ -176,7 +183,7 @@ function digest(d){
  const b=bi.get(now),y=b!=null&&b>=24?d.best.apparent_temperature[b]-d.best.apparent_temperature[b-24]:null;
  return {now,nowS,next,days,q15:q.length==8?q:null,yest:y,d24:next[0]?period(next[0].i,24):null}}
 
-function hero(z){const D=sel?z.days[sel]:null,T=view=='ten'?sayDays(z.days):sayHours(D?D.hs:z.next.slice(0,24),D||z.d24||{c:0});
+function hero(z){const D=sel?z.days[sel]:null,T=view=='ten'?sayDays(z.days):D&&sel>=FAR?sayFar(D):sayHours(D?D.hs:z.next.slice(0,24),D||z.d24||{c:0});
  if(view=='day'){const y=D?D.hi-z.days[0].hi:z.yest;if(y!=null){const n=Math.round(y);T.stats.push([D?'Vs today':'Vs yesterday',n?Math.abs(n)+'°':'Same',n?(n>0?'warmer':'colder'):'temperature'])}}
  $('when').hidden=view=='day'&&!D;$('when').textContent=view=='ten'?'Next 10 days':D?fmt(D.x,{weekday:'long',day:'numeric',month:'long'}):'';$('head').textContent=T.head;$('agree').textContent=T.sub;
  $('stats').innerHTML=T.stats.map(([a,b,c])=>`<div><dt>${a}</dt><dd${b.length>6?' style="font-size:16px;line-height:26px"':''}>${esc(b)}<span style="font-weight:400;line-height:1.3">${esc(c)}</span></dd></div>`).join('')}
@@ -186,8 +193,8 @@ function words(h){if(h.kind=='rain')return h.mm>=4?'Heavy rain':h.mm>=1?'Rain':'
 let view='day',sel=0,open=false,Z=null;
 function drawDay(){const z=Z;if(!z)return;if(sel>=z.days.length)sel=0;hero(z);$('hero').classList.toggle('slim',sel>0);const D=sel?z.days[sel]:null,o=D||z.d24,H=D?D.hs:z.next.slice(0,24);
  $('chips').hidden=$('back').hidden=!sel;$('chips').innerHTML=z.days.map((q,i)=>!i?'':`<button aria-pressed="${i==sel}">${fmt(q.x,{weekday:'short',day:'numeric'})}<span>${esc(pct(q.c))}</span></button>`).join('');[...$('chips').children].forEach((b,i)=>b.onclick=()=>{sel=i+1;open=false;const x=$('chips').scrollLeft;drawDay();$('chips').scrollLeft=x});
- $('dt').textContent=D?'Rain':'Rain in the next 24 hours';
- $('odds').innerHTML=`<div class="big"><div><strong>${esc(pct(o.c))}</strong><span class="mute">chance of rain</span></div><div><strong class="w">${o.mm==null||o.c<.05?'No rain':cap(lots(o.mm))}</strong><span class="mute">${o.mm==null||o.c<.05?'expected':lots(o.lo)==lots(o.hi)?'if it rains':`if it rains, but could be ${lots(o.lo)==lots(o.mm)?lots(o.hi):lots(o.hi)==lots(o.mm)?lots(o.lo):lots(o.lo)+' or '+lots(o.hi)}`}</span></div></div>
+ $('far').hidden=sel<FAR;$('dt').textContent=D?'Rain':'Rain in the next 24 hours';
+ $('odds').innerHTML=`<div class="big"><div><strong>${esc(pct(o.c))}</strong><span class="mute">chance of rain</span></div><p class="say">${esc(saySum(o))}</p></div>
  <div class="split" role="img" aria-label="${o.wet} of ${o.n} models say rain">${Array.from({length:o.n},(_,i)=>`<i class="${i<o.wet?'on':''}"></i>`).join('')}</div><div class="keys"><b>${o.wet} ${o.wet==1?'model says':'models say'} rain</b><span>${o.n-o.wet} ${o.n-o.wet==1?'says':'say'} dry</span></div>`;
  const q=!D&&z.q15;$('mins').hidden=!q;if(q){const on=.05,w=q.findIndex(v=>v.mm>=on),e=q.findIndex(v=>v.mm<on),mx=Math.max(.6,...q.map(v=>v.mm)),left=k=>Math.max(5,Math.round((Date.parse(q[k].t+'Z')-9e5-Date.parse(z.nowS.slice(0,16)+'Z'))/3e5)*5);
   $('mins').innerHTML=`<b>${w<0?'No rain in the next 2 hours':w>0?`Rain may start in about ${left(w)} minutes`:e<0?'Rain for at least the next 2 hours':`Rain easing in about ${left(e)} minutes`}</b>`+(w<0?'':`<div class="bars">${q.map(v=>`<i style="height:${v.mm/mx*100}%"></i>`).join('')}</div><div class="bt"><span>Now</span><span>1 hour</span><span>2 hours</span></div>`)}
