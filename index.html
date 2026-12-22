@@ -21,14 +21,14 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .wrap{max-width:760px;margin:auto;padding-inline:18px}section{padding-top:30px}
 .mute{color:var(--mute);font-size:14px}.sub{color:var(--mute);font-size:14px;margin:4px 0 12px}
 [hidden]{display:none!important}
-#hero{background:var(--sky);color:#fff;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:26px;transition:background .5s}
+#hero{background:var(--sky);color:#fff;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:26px;position:relative;overflow:hidden}#hero .wrap{position:relative}#art{position:absolute;inset:0;width:100%;height:100%}#hero.slim #head,#hero.slim #when{padding-right:0}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #place{font-weight:700;font-size:18px;text-align:left;padding:0}#refresh{font-size:14px;padding:0 14px;background:#0003;border-radius:22px}
-.now{display:flex;align-items:center;justify-content:space-between;margin:0}
+.now{min-height:128px;display:flex;align-items:center}
 #temp{font-size:92px;line-height:1;font-weight:600;letter-spacing:-3px}
-#pic svg{width:138px;height:138px;display:block}
+
 #head{font-size:26px;line-height:1.15;font-weight:700;text-wrap:balance}#agree{margin-top:6px;font-size:17px;line-height:1.35;color:#ffffffd9}#agree:empty{display:none}#when{font-size:15px;font-weight:600;color:#ffffffd9;margin:8px 0 2px}
-#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:18px 0 0;background:#ffffff2e;border-radius:14px;overflow:hidden}#stats:empty{display:none}#stats div{background:color-mix(in srgb,var(--sky) 82%,#000);padding:10px 9px 10px 11px}#stats dt{white-space:nowrap;font-size:13px;color:#ffffffd0}#stats dd{margin:0;font-size:22px;font-weight:700;line-height:1.2}#stats span{display:block;font-size:13px;color:#ffffffd0}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:18px 0 0;background:#ffffff24;border-radius:14px;overflow:hidden}#stats:empty{display:none}#stats div{background:#00000038;padding:10px 9px 10px 11px}#stats dt{white-space:nowrap;font-size:13px;color:#ffffffd0}#stats dd{margin:0;font-size:22px;font-weight:700;line-height:1.2}#stats span{display:block;font-size:13px;color:#ffffffd0}
 #note{background:#0004;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:14px}#note button{text-decoration:underline;font-weight:700;padding:0 4px}
 #hero.slim .now{display:none}#hero.slim{padding-bottom:20px}#back{color:var(--rain);font-weight:700;padding:0;margin-top:14px}
 #chips{display:flex;gap:6px;overflow-x:auto;margin:14px -18px 0;padding:0 18px;scrollbar-width:none}#chips button{flex:none;padding:4px 13px;border-radius:12px;background:var(--fill);font-size:14px;font-weight:600;line-height:1.25;min-height:50px}#chips button span{display:block;color:var(--rain);font-size:13px}#chips button[aria-pressed=true]{background:var(--rain);color:light-dark(#fff,#0b1622)}#chips button[aria-pressed=true] span{color:inherit}
@@ -53,9 +53,9 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 </head>
 <body>
 <main id="v-forecast">
- <div id="hero"><div class="wrap">
+ <div id="hero"><svg id="art" aria-hidden="true"></svg><div class="wrap">
   <div class="top"><button id="place">Rome</button><button id="refresh">Refresh</button></div>
-  <div class="now"><div id="temp">–</div><div id="pic"></div></div>
+  <div class="now"><div id="temp">–</div></div>
   <p id="when" hidden></p><h1 id="head" aria-live="polite">Asking the forecast models</h1><p id="agree"></p><dl id="stats"></dl><div id="note" hidden></div>
  </div></div>
  <div class="wrap" id="body" hidden>
@@ -63,7 +63,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
    <section style="padding-top:22px"><h2 id="dt"></h2><div id="odds"></div><div id="mins" hidden></div><svg id="chart" role="img"></svg><p class="small" style="text-align:center">Line: feels like. Bars: chance of rain.</p></section>
    <section><h2>Hour by hour</h2><p id="far" class="sub" style="margin-bottom:0" hidden>A rough guide only: exact hours aren’t reliable this far ahead.</p><p class="sub key">Each dot is a weather model: <i class="on"></i> says rain, <i></i> says dry.</p><div id="hours"></div><button class="btn alt" id="more" style="margin-top:12px"></button></section></div>
   <div id="vten" hidden><section style="padding-top:22px"><p class="sub key" style="margin-top:0">Tap a day for the hours. Each dot is a weather model: <i class="on"></i> says rain, <i></i> says dry.</p><div id="days"></div></section></div>
-  <footer><p style="margin-bottom:8px">Every temperature is how it will feel, not the thermometer reading.</p><p>The rain chance is this app’s own estimate. It blends up to 91 ensemble runs from ECMWF and ICON with the individual models, and hasn’t been checked against past weather. Totals for a day: a few drops is under 1 mm, a little is under 4, a fair bit is under 10, a lot is under 25, and a soaking is more. Today counts only the hours still to come.</p><p style="margin-top:8px">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combined and summarised here. Not for safety decisions: check official warnings in severe weather.</p><p style="margin-top:8px">Version 9, 22 December 2026</p></footer>
+  <footer><p style="margin-bottom:8px">Every temperature is how it will feel, not the thermometer reading.</p><p>The rain chance is this app’s own estimate. It blends up to 91 ensemble runs from ECMWF and ICON with the individual models, and hasn’t been checked against past weather. Totals for a day: a few drops is under 1 mm, a little is under 4, a fair bit is under 10, a lot is under 25, and a soaking is more. Today counts only the hours still to come.</p><p style="margin-top:8px">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combined and summarised here. Not for safety decisions: check official warnings in severe weather.</p><p style="margin-top:8px">Version 10, 22 December 2026</p></footer>
  </div>
 </main>
 <main id="v-trips" class="page wrap" hidden>
@@ -75,7 +75,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 <main id="v-places" class="page wrap" hidden>
  <div class="top" style="padding-top:20px"><h1 style="padding:0">Places</h1><button id="done" class="btn" style="width:auto">Done</button></div><p class="sub">Tap one to see its forecast. Saved only on this device.</p>
  <form id="placeform"><label for="pq">Add a place</label><input id="pq" autocomplete="off" placeholder="Town or city" required><button class="btn" style="margin-top:10px">Search</button></form>
- <button class="btn alt" id="geo" style="margin-top:10px">Use my location</button><p id="pmsg" class="sub" role="status"></p><div id="pres"></div><div id="places" style="margin-top:22px"></div><p class="small" style="padding:26px 0">Version 9, 22 December 2026</p>
+ <button class="btn alt" id="geo" style="margin-top:10px">Use my location</button><p id="pmsg" class="sub" role="status"></p><div id="pres"></div><div id="places" style="margin-top:22px"></div><p class="small" style="padding:26px 0">Version 10, 22 December 2026</p>
 </main>
 <nav aria-label="Sections"><button data-v="day" aria-current="page">24 Hours</button><button data-v="ten">Next 10 Days</button><button data-v="trips">Trips</button></nav>
 <script>
@@ -191,7 +191,7 @@ function hero(z){const D=sel?z.days[sel]:null,T=view=='ten'?sayDays(z.days):D&&s
 const WORD={clear:'Clear',part:'Partly cloudy',cloud:'Cloudy',fog:'Fog',storm:'Thunderstorms'};
 function words(h){if(h.kind=='rain')return h.mm>=4?'Heavy rain':h.mm>=1?'Rain':'Light rain';if(h.kind=='snow')return h.mm>=1.5?'Heavy snow':'Snow';return h.kind=='clear'&&h.day?'Sunny':WORD[h.kind]}
 let view='day',sel=0,open=false,Z=null;
-function drawDay(){const z=Z;if(!z)return;if(sel>=z.days.length)sel=0;hero(z);$('hero').classList.toggle('slim',sel>0);const D=sel?z.days[sel]:null,o=D||z.d24,H=D?D.hs:z.next.slice(0,24);
+function drawDay(){const z=Z;if(!z)return;if(sel>=z.days.length)sel=0;hero(z);$('hero').classList.toggle('slim',sel>0);drawSky(z);const D=sel?z.days[sel]:null,o=D||z.d24,H=D?D.hs:z.next.slice(0,24);
  $('chips').hidden=$('back').hidden=!sel;$('chips').innerHTML=z.days.map((q,i)=>!i?'':`<button aria-pressed="${i==sel}">${fmt(q.x,{weekday:'short',day:'numeric'})}<span>${esc(pct(q.c))}</span></button>`).join('');[...$('chips').children].forEach((b,i)=>b.onclick=()=>{sel=i+1;open=false;const x=$('chips').scrollLeft;drawDay();$('chips').scrollLeft=x});
  $('far').hidden=sel<FAR;$('dt').textContent=D?'Rain':'Rain in the next 24 hours';
  $('odds').innerHTML=`<div class="big"><div><strong>${esc(pct(o.c))}</strong><span class="mute">chance of rain</span></div><p class="say">${esc(saySum(o))}</p></div>
@@ -207,14 +207,46 @@ function chart(H){const s=$('chart'),W=s.clientWidth;if(!W||H.length<2)return;co
 function drawTen(){const z=Z;if(!z)return;hero(z);const lo=Math.min(...z.days.map(q=>q.lo)),hi=Math.max(...z.days.map(q=>q.hi)),sp=Math.max(1,hi-lo);
  $('days').innerHTML=z.days.map((q,i)=>`<button><b>${i?fmt(q.x,{weekday:'short',day:'numeric'}):'Today'}</b>${icon(q.kind)}<div><span class="c ${q.c<.1?'low':''}">${esc(pct(q.c))}</span><div class="small" style="white-space:nowrap">${q.c>=.1&&q.mm!=null?cap(lots(q.mm)):'Dry'} ${pips(q)}</div></div><div class="rng"><span>${r(q.lo)}°</span><div class="track"><i style="left:${(q.lo-lo)/sp*100}%;right:${(hi-q.hi)/sp*100}%"></i></div><span>${r(q.hi)}°</span></div></button>`).join('');
  [...$('days').children].forEach((b,i)=>b.onclick=()=>{if(!i)return show('day');sel=i;open=false;setView('day');scrollTo(0,0);const c=$('chips').children[i-1];if(c)$('chips').scrollLeft=c.offsetLeft-90})}
-function setView(v){view=v;$('vday').hidden=v!='day';$('vten').hidden=v!='ten';$('hero').classList.toggle('slim',v=='ten'||sel>0);v=='day'?drawDay():drawTen()}
-$('back').onclick=()=>{sel=0;setView('ten');scrollTo(0,0)};addEventListener('resize',()=>view=='day'&&drawDay());
-const SKY={clear:'#1f6fc4',part:'#2f6ea8',cloud:'#4a657f',fog:'#56687a',rain:'#33546f',snow:'#4a6c8e',storm:'#35324f'};
+function setView(v){view=v;$('vday').hidden=v!='day';$('vten').hidden=v!='ten';$('hero').classList.toggle('slim',v=='ten'||sel>0);v=='day'?drawDay():drawTen();if(Z)drawSky(Z)}
+$('back').onclick=()=>{sel=0;setView('ten');scrollTo(0,0)};addEventListener('resize',()=>Z&&(view=='day'?drawDay():drawSky(Z)));
+/* the sky behind the top, [light, dark] from top to bottom, and the poster art: the same as in the widget */
+const SKY={clear:[['#0B4FA8','#1C66BC'],['#0A2F63','#123F78']],partly:[['#23578F','#3F6A92'],['#16324F','#263F57']],cloud:[['#40546A','#526679'],['#26323F','#333F4B']],fog:[['#525E66','#5F6A71'],['#30383D','#3C4448']],rain:[['#1B3A57','#22606F'],['#10243A','#153E49']],snow:[['#2F5E88','#4B6E92'],['#1D3B57','#2E4760']],storm:[['#2A1D45','#544080'],['#1B1230','#37295A']],dusk:[['#4B2A66','#A34A3A'],['#321C46','#6E3128']],night:[['#0A1033','#222E70'],['#070B24','#182152']],cloudNight:[['#181E2C','#37435A'],['#11151F','#272F40']],rainNight:[['#0B1624','#1B4456'],['#080F19','#12303D']]};
+const dark=matchMedia('(prefers-color-scheme: dark)');
+function skyNow(H){const n=k=>k=='part'?'partly':k,h=H[0];if(!h)return'partly';const bad=['storm','snow','rain'].find(k=>H.slice(0,3).some(x=>x.kind==k));if(bad)return bad=='rain'&&!h.day?'rainNight':bad;if(H[1]&&H[1].day!=h.day&&['clear','part'].includes(h.kind))return'dusk';return h.day?n(h.kind):['clear','part'].includes(h.kind)?'night':'cloudNight'}
+// The poster art, as plain shapes in points: 1 bold subject around (cx, cy), larger than its corner, with soft halos. k: its scale. far: how strong the wide halos are.
+function scene(kind, cx, cy, k, far = 1) {
+  const out = [], WHITE = "#F3F8FC", GRAY = "#A9BCCD", DROPS = "#8FD3FF";
+  const disc = (x, y, r, color, o = 1) => out.push({ t: "disc", x: cx + x * k, y: cy + y * k, r: r * k, color, o }), line = (x1, y1, x2, y2, w, color, o = 1) => out.push({ t: "line", x1: cx + x1 * k, y1: cy + y1 * k, x2: cx + x2 * k, y2: cy + y2 * k, w: w * k, color, o });
+  const halos = (color, o) => { disc(0, 0, 74, color, 0.045 * o * far); disc(0, 0, 54, color, 0.08 * o * far); disc(0, 0, 38, color, 0.16 * o); };
+  const cloud = (x, y, z, color) => { disc(x - 17 * z, y + 8 * z, 11 * z, color); disc(x - 2 * z, y, 17 * z, color); disc(x + 17 * z, y + 7 * z, 12 * z, color); line(x - 17 * z, y + 12 * z, x + 17 * z, y + 12 * z, 14 * z, color); };
+  const crescent = (x, y, R, color) => {
+    const bx = x + 0.5 * R, by = y - 0.38 * R, br = 0.86 * R, n = 72, at = (a, b, r, i) => [a + r * Math.cos(i / n * 2 * Math.PI), b + r * Math.sin(i / n * 2 * Math.PI)], inside = (q, a, b, r) => Math.hypot(q[0] - a, q[1] - b) < r;
+    const run = (a, b, r, keep) => { let s = 0; while (s < n && !(keep(at(a, b, r, s + 1)) && !keep(at(a, b, r, s)))) s++; const p = []; for (let i = 1; i <= n; i++) { const q = at(a, b, r, s + i); if (keep(q)) p.push(q); } return p; };
+    out.push({ t: "poly", p: [...run(x, y, R, q => !inside(q, bx, by, br)), ...run(bx, by, br, q => inside(q, x, y, R)).reverse()].map(q => [cx + q[0] * k, cy + q[1] * k]), color, o: 1 });
+  };
+  const rain = color => [[-17, 16, 12], [-5, 18, 7], [7, 16, 14], [18, 18, 8]].forEach(([x, y, l]) => line(x, y, x - l * 0.4, y + l, 3.4, color));
+  const stars = () => [[-38, -6, 1.6], [-30, 24, 1.1], [-14, 36, 1.7], [-50, 14, 1]].forEach(([x, y, r]) => disc(x, y, r, "#FFFFFF", 0.85));
+  if (kind === "clear") { halos("#FFC94D", 1); disc(0, 0, 25, "#FFC94D"); }
+  if (kind === "dusk") { halos("#FFB074", 1.3); disc(0, 0, 25, "#FF9A56"); }
+  if (kind === "partly") { halos("#FFC94D", 0.8); disc(4, -6, 21, "#FFC94D"); cloud(-8, 11, 0.95, WHITE); }
+  if (kind === "cloud") { halos("#FFFFFF", 0.7); cloud(10, -10, 0.95, GRAY); cloud(-6, 6, 1.05, WHITE); }
+  if (kind === "fog") { halos("#FFFFFF", 0.7); [[-10, -18, 24], [-26, -6, 18], [-14, 6, 26], [-30, 18, 10]].forEach(([a, y, b], i) => line(a, y, b, y, 6, i % 2 ? GRAY : WHITE)); }
+  if (kind === "rain" || kind === "rainNight") { halos("#8FD3FF", 0.7); cloud(9, -21, 0.95, kind === "rain" ? "#7E97AC" : "#54697E"); cloud(-4, -9, 1.05, kind === "rain" ? WHITE : "#C3D0DC"); rain(DROPS); }
+  if (kind === "snow") { halos("#FFFFFF", 0.9); for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3 + 0.26, c = Math.cos(a), s = Math.sin(a); line(-27 * c, -27 * s, 27 * c, 27 * s, 3.4, WHITE); [1, -1].forEach(d => [0.45, -0.45].forEach(t => line(15 * c * d, 15 * s * d, 15 * c * d + 9 * Math.cos(a + t * 2 + (d < 0 ? Math.PI : 0)), 15 * s * d + 9 * Math.sin(a + t * 2 + (d < 0 ? Math.PI : 0)), 2.6, WHITE))); } }
+  if (kind === "storm") { halos("#C9A8FF", 0.8); cloud(9, -21, 0.95, "#6B5A92"); cloud(-4, -9, 1.05, "#D9D0EC"); out.push({ t: "poly", p: [[3, 0], [-9, 16], [-1, 16], [-7, 31], [11, 11], [3, 11], [9, 0]].map(q => [cx + q[0] * k, cy + q[1] * k]), color: "#FFD15C", o: 1 }); }
+  if (kind === "night") { halos("#AEB9FF", 0.8); crescent(0, 0, 25, "#F4D98A"); stars(); }
+  if (kind === "cloudNight") { halos("#AEB9FF", 0.6); crescent(6, -8, 22, "#F4D98A"); cloud(-8, 11, 0.95, "#B4C2D0"); }
+  return out;
+}
+
+function drawSky(z){const D=view=='day'&&sel?z.days[sel]:null,k=D?(D.kind=='part'?'partly':D.kind):skyNow(z.next),slim=view=='ten'||sel>0,h=$('hero'),W=h.clientWidth,H=h.clientHeight,[l,d]=SKY[k];if(!W)return;
+ h.style.background=`linear-gradient(light-dark(${l[0]},${d[0]}),light-dark(${l[1]},${d[1]}))`;document.querySelector('[name=theme-color]').content=(dark.matches?d:l)[0];
+ const right=Math.min(W,W/2+380),top=$('place').offsetTop-0,y=(document.querySelector('#hero .top').getBoundingClientRect().bottom-h.getBoundingClientRect().top),a=$('art');a.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ a.innerHTML=scene(k,slim?right-52:right-92,slim?y+34:y+66,slim?1.5:2.1,1).map(q=>q.t=='disc'?`<circle cx="${q.x}" cy="${q.y}" r="${q.r}" fill="${q.color}" opacity="${q.o}"/>`:q.t=='line'?`<path d="M${q.x1} ${q.y1}L${q.x2} ${q.y2}" stroke="${q.color}" stroke-width="${q.w}" stroke-linecap="round" opacity="${q.o}"/>`:`<path d="M${q.p.map(c=>c.map(v=>v.toFixed(1)).join(' ')).join('L')}Z" fill="${q.color}" opacity="${q.o}"/>`).join('');a.style.opacity=slim?.16:1}
+dark.addEventListener('change',()=>Z&&drawSky(Z));
 function render(d,p,msg){
  const z=Z=digest(d),f=z.next[0],fe=d.cur?.apparent_temperature??f?.feels;
  $('place').textContent=p.name+' ▾';$('temp').textContent=r(fe??d.cur?.temperature_2m??f?.temp)+'°';$('temp').setAttribute('aria-label','Feels like '+$('temp').textContent);
- const k=f?.kind||'cloud',day=d.cur?!!d.cur.is_day:f?.day;$('pic').innerHTML=icon(k,day);
- const sky=day?SKY[k]:k=='clear'||k=='part'?'#16204a':'#222e42';document.documentElement.style.setProperty('--sky',sky);document.querySelector('[name=theme-color]').content=sky;
  const age=new Date(d.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('refresh').textContent='Updated '+age;
  $('note').hidden=!msg;$('note').textContent=msg||'';
  $('body').hidden=false;setView(view)}
@@ -223,7 +255,7 @@ try{Object.keys(localStorage).filter(k=>k.startsWith('aw_fc_')).forEach(k=>local
 const key=p=>'fc2_'+p.lat.toFixed(3)+'_'+p.lon.toFixed(3);
 async function refresh(){const my=++token,p=places[cur];last=Date.now();const c=store.get(key(p),null);
  if(demo){render(sample(),p,'Sample data, not a real forecast.');return}
- if(c&&Date.now()-c.at<864e5)render(c,p);else{$('body').hidden=true;$('place').textContent=p.name+' ▾';$('temp').textContent='–';$('stats').innerHTML='';$('when').hidden=true;$('head').textContent='Asking the forecast models';$('agree').textContent='';$('pic').innerHTML='';$('note').hidden=true;Z=null;sel=0}
+ if(c&&Date.now()-c.at<864e5)render(c,p);else{$('body').hidden=true;$('place').textContent=p.name+' ▾';$('temp').textContent='–';$('stats').innerHTML='';$('when').hidden=true;$('head').textContent='Asking the forecast models';$('agree').textContent='';$('note').hidden=true;Z=null;sel=0}
  $('refresh').textContent='Updating';
  try{const d=await load(p);if(my!=token)return;store.set(key(p),d);render(d,p)}
  catch(e){if(my!=token)return;last=0;const why=/limit/i.test(e.message)?'Open-Meteo’s usage limit was reached. Try again later.':'Couldn’t reach Open-Meteo. Check your connection and tap Refresh.';
