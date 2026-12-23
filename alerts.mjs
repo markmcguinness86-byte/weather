@@ -1,22 +1,39 @@
-// Runs on GitHub every hour. 1) Sends a notification before rain is likely. 2) Once a day, checks past forecasts and corrects the app's percentages.
+// Runs on GitHub every hour. 1) Sends a morning briefing. 2) Sends a notification before rain is likely. 3) Once a day, checks past forecasts and corrects the app's percentages.
+const BRIEFING = true;   // false turns the morning briefing off
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const TOPIC = (process.env.NTFY_TOPIC || '').trim(), MANUAL = process.env.EVENT === 'workflow_dispatch';
-const AHEAD = 4, QUIET_FROM = 22, QUIET_TO = 7, REPEAT_HOURS = 6;
+const AHEAD = 4, QUIET_FROM = 22, QUIET_TO = 7, REPEAT_HOURS = 6, BRIEF_FROM = '06:30', BRIEF_TO = '11:00';
 const page = readFileSync('index.html', 'utf8'), a = page.indexOf('/* CORE-START'), b = page.indexOf('/* CORE-END');
-if (a < 0 || b < 0) throw new Error('index.html is not version 11 or later');
-const core = new Function('document', 'localStorage', page.slice(a, b) + '\nreturn{load,digest,getJSON,url,API,places,pct,lots,clock,sayHours,WET,DAYWET,addD}')({ getElementById: () => null }, { getItem: () => null, setItem() {} });
-const { load, digest, getJSON, url, API, places, pct, lots, clock, sayHours, WET, DAYWET, addD } = core, place = places[0];
+if (a < 0 || b < 0) throw new Error('index.html is not version 14 or later');
+const core = new Function('document', 'localStorage', page.slice(a, b) + '\nreturn{load,digest,getJSON,url,API,places,pct,lots,clock,sayHours,WET,DAYWET,addD,outing,sunOn,at,longer}')({ getElementById: () => null }, { getItem: () => null, setItem() {} });
+const { load, digest, getJSON, url, API, places, pct, lots, clock, sayHours, WET, DAYWET, addD, outing, sunOn, at, longer } = core, place = places[0];
 const site = process.env.GITHUB_REPOSITORY ? `https://${process.env.GITHUB_REPOSITORY.split('/')[0]}.github.io/${process.env.GITHUB_REPOSITORY.split('/')[1]}/` : undefined;
 
 async function push(title, message, tags) {
   const r = await fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: TOPIC, title, message, tags, click: site }) });
   if (!r.ok) throw new Error('ntfy answered ' + r.status);
 }
-async function sentLately() {
-  const r = await fetch(`https://ntfy.sh/${encodeURIComponent(TOPIC)}/json?poll=1&since=${REPEAT_HOURS}h`);
+// What was sent in the last 12 hours, from ntfy itself.
+async function sent() {
+  const r = await fetch(`https://ntfy.sh/${encodeURIComponent(TOPIC)}/json?poll=1&since=12h`);
   if (!r.ok) throw new Error('ntfy answered ' + r.status);
-  return (await r.text()).split('\n').filter(Boolean).map(l => JSON.parse(l)).some(m => /^(Rain|Snow|Thunder) likely/.test(m.title || ''));
+  return (await r.text()).split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(m => m.title);
+}
+const isAlert = m => /^(Rain|Snow|Thunder) likely/.test(m.title), isBrief = m => /^Today: /.test(m.title);
+const hourIn = t => { const m = /(\d\d):\d\d|midday|midnight/.exec(t); return !m ? null : m[0] === 'midday' ? 12 : m[0] === 'midnight' ? 0 : +m[1]; };
+// Already told: an alert in the last hours, or this morning's briefing named rain at about the same time.
+export function told(list, s, now) {
+  const young = m => now / 1000 - (m.time ?? now / 1000) < REPEAT_HOURS * 3600;
+  return list.some(m => (isAlert(m) && young(m)) || (isBrief(m) && /likely/.test(m.title) && young(m) && Math.abs((hourIn(m.title) ?? 99) - hourIn(s.title)) <= 1));
+}
+// The day in a few lines: rain, how it will feel, what to wear, daylight.
+export function brief(z) {
+  const day = z.nowS.slice(0, 10), H = z.next.filter(h => h.t.startsWith(day)), S = sayHours(H, z.days[0]), eve = z.next.findIndex(h => h.t === day + 'T20:00'), end = z.next[Math.max(3, eve)], o = outing(z, z.next[0].t, end.t, 'me');
+  const get = k => o.rows.find(r => r[0] === k)?.[1], low = t => t[0] === 'T' && t[1] === '-' ? t : t[0].toLowerCase() + t.slice(1), a = sunOn(day, place.lat, place.lon), b = sunOn(addD(day, -1), place.lat, place.lon);
+  const c = z.days[0].c, lines = [`Feels like ${low(o.feel)}.${c >= .1 ? ` ${pct(c)} chance of rain today.` : ''}`, `Wear: ${low(get('You'))}.${get('Layers') ? ' Layers will help.' : ''}`, `Umbrella: ${low(get('Umbrella'))}.${get('Shoes') ? ` Shoes: ${low(get('Shoes'))}.` : ''}`];
+  if (!a.all) lines.push(`Sunset ${at(a.set, z)}.${b.all ? '' : ` The day is ${low(longer(a.len - b.len, 'yesterday'))}.`}`);
+  return { title: 'Today: ' + low(S.head), message: lines.join('\n'), tags: [c >= .475 ? 'umbrella' : c >= .25 ? 'closed_umbrella' : 'sunny'] };
 }
 // The next wet spell, if it starts 1 to AHEAD hours from now and it is not wet already.
 export function spell(next) {
@@ -64,16 +81,20 @@ async function main() {
   // The record keeps the uncorrected chances, so the correction never feeds on itself.
   const raw = digest(d), hour = +raw.now.slice(11, 13);
   if (hour >= 6 && raw.days.length > 5) { try { console.log((await record(raw)) ? 'Recorded today\'s forecast' : 'Today is already recorded'); } catch (e) { console.log('::warning::Record: ' + e.message); } }
-  if (MANUAL) { await push('Weather alerts are working', `Next 24 hours: ${sayHours(raw.next.slice(0, 24), raw.d24).head}.`, ['white_check_mark']); console.log('Sent a test'); return; }
-  if (hour >= QUIET_FROM || hour < QUIET_TO) return console.log('Quiet hours');
-  const s = spell(existsSync('calibration.json') ? digestWith(d) : raw.next);
+  const z = existsSync('calibration.json') ? digestWith(d) : raw, now = z.nowS.slice(11, 16);
+  if (MANUAL) { await push('Weather alerts are working', 'Here is how the morning briefing looks:', ['white_check_mark']); if (BRIEFING) { const m = brief(z); await push(m.title, m.message, m.tags); } console.log('Sent a test'); return; }
+  if (hour >= QUIET_FROM) return console.log('Quiet hours');
+  const list = await sent(), today = z.nowS.slice(0, 10);
+  if (BRIEFING && now >= BRIEF_FROM && now < BRIEF_TO && !list.some(m => isBrief(m) && new Date((m.time + d.off) * 1000).toISOString().startsWith(today))) { const m = brief(z); await push(m.title, m.message, m.tags); return console.log('Sent the briefing'); }
+  if (hour < QUIET_TO) return console.log('Quiet hours');
+  const s = spell(z.next);
   if (!s) return console.log('No rain on the way');
-  if (await sentLately()) return console.log('Already told you');
+  if (told(list, s, Date.now())) return console.log('Already told you');
   await push(s.title, s.message, s.tags); console.log('Sent: ' + s.title);
 }
-// The same forecast with the correction, so an alert matches the app.
+// The same forecast with the correction, so a notification matches the app.
 function digestWith(d) {
   const cal = JSON.parse(readFileSync('calibration.json', 'utf8'));
-  return new Function('document', 'localStorage', 'd', 'cal', page.slice(a, b) + '\nCAL=cal;return digest(d).next')({ getElementById: () => null }, { getItem: () => null }, d, cal);
+  return new Function('document', 'localStorage', 'd', 'cal', page.slice(a, b) + '\nCAL=cal;return digest(d)')({ getElementById: () => null }, { getItem: () => null }, d, cal);
 }
 if (!process.env.TESTING) main().catch(e => { console.log('::warning::' + e.message); if (MANUAL) process.exitCode = 1; });
