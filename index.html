@@ -23,7 +23,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 [hidden]{display:none!important}
 #hero{background:var(--sky);color:#fff;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:26px;position:relative;overflow:hidden}#hero .wrap{position:relative}#art{position:absolute;inset:0;width:100%;height:100%}#hero.slim #head,#hero.slim #when{padding-right:0}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-#place{font-weight:700;font-size:18px;text-align:left;padding:0}#refresh{font-size:14px;padding:0 14px;background:#0003;border-radius:22px}
+#hero .top{justify-content:flex-start;flex-wrap:wrap;gap:0 14px;max-width:calc(100% - 140px)}#place{font-weight:700;font-size:18px;text-align:left;padding:0}#refresh{font-size:14px;padding:0 8px 0 0;color:#ffffffd9;white-space:nowrap}
 .now{min-height:128px;display:flex;align-items:center}
 #temp{font-size:92px;line-height:1;font-weight:600;letter-spacing:-3px}
 
@@ -50,6 +50,10 @@ footer p{margin:10px 0 0}summary{cursor:pointer;min-height:44px;display:flex;ali
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}nav button{flex:1;max-width:180px;height:58px;color:var(--mute);font-weight:600}nav button[aria-current=page]{color:var(--rain);box-shadow:inset 0 3px var(--rain)}
 .page{padding-top:env(safe-area-inset-top)}.page h1{font-size:34px;padding-top:26px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.card{margin-top:18px;background:var(--fill);border-radius:14px;padding:12px 14px}#go .open{width:100%;padding:0;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px}#go .open b{display:block;font-size:17px}#go .open i{font-style:normal;font-size:24px;color:var(--rain);line-height:1}
+#go .two{margin:8px 0 10px}select{width:100%;height:46px;font:inherit;font-size:16px;color:inherit;border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:0 10px}#go input{background:var(--bg)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg button{background:var(--bg);border:1px solid var(--line);border-radius:11px;font-size:15px;font-weight:600;line-height:1.2;padding:4px}.seg button[aria-pressed=true]{background:var(--rain);border-color:var(--rain);color:light-dark(#fff,#0b1622)}
+.feel{font-size:19px;line-height:1.3;font-weight:700;margin:16px 0 8px;text-wrap:balance}.kit{margin:0 0 14px}.kit div{display:grid;grid-template-columns:92px 1fr;gap:10px;border-top:1px solid var(--line);padding:9px 0}.kit dt{color:var(--mute);font-size:15px;overflow-wrap:anywhere}.kit dd{margin:0;font-weight:600}.link{color:var(--rain);font-weight:700;padding:0 14px 0 0;font-size:15px}#rate .seg{margin:4px 0 12px}#rate .seg+p{margin-top:0}
 </style>
 </head>
 <body>
@@ -62,10 +66,10 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
  <div class="wrap" id="body" hidden>
   <div id="diff" hidden></div>
   <div id="vday"><button id="back" hidden>‹ All 10 days</button><div id="chips" role="group" aria-label="Choose a day"></div>
-   <div id="mins" hidden></div><section style="padding-top:22px"><h2 id="dt"></h2><div id="odds"></div><svg id="chart" role="img"></svg><p class="small" style="text-align:center">Line: feels like. Bars: chance of rain.</p></section>
+   <div id="mins" hidden></div><div id="rate" class="card" hidden></div><div id="go" class="card" hidden></div><section style="padding-top:22px"><h2 id="dt"></h2><div id="odds"></div><svg id="chart" role="img"></svg><p class="small" style="text-align:center">Line: feels like. Bars: chance of rain.</p></section>
    <section><h2>Hour by hour</h2><p id="far" class="sub" style="margin-bottom:0" hidden>A rough guide only: exact hours aren’t reliable this far ahead.</p><p class="sub key">Each dot is a weather model: <i class="on"></i> says rain, <i></i> says dry.</p><div id="hours"></div><button class="btn alt" id="more" style="margin-top:12px"></button></section></div>
   <div id="vten" hidden><section style="padding-top:22px"><p class="sub key" style="margin-top:0">Tap a day for the hours. Each dot is a weather model: <i class="on"></i> says rain, <i></i> says dry.</p><div id="days"></div></section></div>
-  <footer><details><summary>How this works</summary><p>Every temperature is how it will feel, not the thermometer reading.</p><p>The rain chance is this app’s own estimate. It blends up to 91 ensemble runs from ECMWF and ICON with the individual models. For Rome it corrects itself over time, by comparing past forecasts with the weather that followed.</p><p>Totals for a day: a few drops is under 1 mm, a little is under 4, a fair bit is under 10, a lot is under 25, and a soaking is more. Today counts only the hours still to come.</p></details><p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combined and summarised here. Not for safety decisions: check official warnings in severe weather.</p><p>Version 11, 23 December 2026</p></footer>
+  <footer><details><summary>How this works</summary><p>Every temperature is how it will feel, not the thermometer reading.</p><p>The rain chance is this app’s own estimate. It blends up to 91 ensemble runs from ECMWF and ICON with the individual models. For Rome it corrects itself over time, by comparing past forecasts with the weather that followed.</p><p>Going out? uses the coldest it will feel while you are out, plus rain, wind and sun. The clothes for each temperature are a general guide. When you say you were too cold or too warm, it shifts that guide for that person, on this device only.</p><p>Totals for a day: a few drops is under 1 mm, a little is under 4, a fair bit is under 10, a lot is under 25, and a soaking is more. Today counts only the hours still to come.</p></details><p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combined and summarised here. Not for safety decisions: check official warnings in severe weather.</p><p>Version 12, 23 December 2026</p></footer>
  </div>
 </main>
 <main id="v-trips" class="page wrap" hidden>
@@ -78,7 +82,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
  <div class="top" style="padding-top:20px"><h1 style="padding:0">Places</h1><button id="done" class="btn" style="width:auto">Done</button></div><p class="sub">Tap one to see its forecast. Saved only on this device.</p>
  <div id="places" style="margin:6px 0 26px"></div>
  <form id="placeform"><label for="pq">Add a place</label><input id="pq" autocomplete="off" placeholder="Town or city" required><button class="btn" style="margin-top:10px">Search</button></form>
- <button class="btn alt" id="geo" style="margin-top:10px">Use my location</button><p id="pmsg" class="sub" role="status"></p><div id="pres"></div><p class="small" style="padding:26px 0">Version 11, 23 December 2026</p>
+ <button class="btn alt" id="geo" style="margin-top:10px">Use my location</button><p id="pmsg" class="sub" role="status"></p><div id="pres"></div><p class="small" style="padding:26px 0">Version 12, 23 December 2026</p>
 </main>
 <div id="new" role="status" hidden><span>A new version is ready</span><button id="load">Load it</button></div>
 <nav aria-label="Sections"><button data-v="day" aria-current="page">24 Hours</button><button data-v="ten">Next 10 Days</button><button data-v="trips">Trips</button></nav>
@@ -120,7 +124,7 @@ const ENS=['ecmwf_ifs025_ensemble','icon_seamless_eps'];
 async function load(p){
  const base={latitude:p.lat,longitude:p.lon,timezone:'auto',forecast_days:11};
  const ms=MODELS.filter(m=>!m[3]||m[3](p));
- const [b,q15,e1,e2,...rs]=await Promise.allSettled([getJSON(url(API,{...base,past_days:1,current:'temperature_2m,apparent_temperature,weather_code,is_day',hourly:'temperature_2m,apparent_temperature,is_day,precipitation_probability'})),
+ const [b,q15,e1,e2,...rs]=await Promise.allSettled([getJSON(url(API,{...base,past_days:1,current:'temperature_2m,apparent_temperature,weather_code,is_day',hourly:'temperature_2m,apparent_temperature,is_day,precipitation_probability,uv_index'})),
   getJSON(url(API,{latitude:p.lat,longitude:p.lon,timezone:'auto',minutely_15:'precipitation',forecast_minutely_15:12})),
   ...ENS.map(m=>getJSON(url('https://ensemble-api.open-meteo.com/v1/ensemble',{...base,models:m,hourly:'precipitation'}))),
   ...ms.map(m=>getJSON(url(API,{...base,models:m[0],hourly:'temperature_2m,precipitation,weather_code,wind_gusts_10m'})))]);
@@ -180,16 +184,16 @@ function digest(d){
  const groups=f=>{const v=mr.map(f);return[[4*Math.min(1,v.filter(x=>x!=null).length/5),v],...er.map(e=>[3,e.map(f)])]}; /* models lose weight when fewer than 5 reach that far */
  const hours=times.map((t,i)=>{const at=k=>ms.map(m=>{const j=m.ix.get(t);return j==null?null:m.h[k]?.[j]??null}),mm=mr.map(a=>a[i]).filter(v=>v!=null),b=bi.get(t),o=fix(odds(groups(a=>a[i]),WET,b!=null?d.best.precipitation_probability?.[b+1]:null),'hour');
   return {i,t,n:mm.length,wet:mm.filter(v=>v>=WET).length,...o,temp:med(at('temperature_2m')),gust:med(at('wind_gusts_10m')),codes:at('weather_code'),kind:agreedKind(at('weather_code'),o.c>=.475?1:0),
-   feels:b!=null?d.best.apparent_temperature[b]:null,day:b!=null?!!d.best.is_day[b]:+t.slice(11,13)>6&&+t.slice(11,13)<19}}).filter(h=>h.n&&h.temp!=null);
+   feels:b!=null?d.best.apparent_temperature[b]:null,uv:b!=null?d.best.uv_index?.[b]??null:null,day:b!=null?!!d.best.is_day[b]:+t.slice(11,13)>6&&+t.slice(11,13)<19}}).filter(h=>h.n&&h.temp!=null);
  const next=hours.filter(h=>h.t>=now);
  const total=(a,len)=>f=>{let s=0,k=0;for(let i=a;i<a+len;i++)if(f[i]!=null){s+=f[i];k++}return k>=len*.9?s:null};
- const period=(a,len,g='near')=>{const f=total(a,len),m=mr.map(f).filter(v=>v!=null);return{n:m.length,wet:m.filter(v=>v>=DAYWET).length,...fix(odds(groups(f),DAYWET,null),g)}};
+ const period=(a,len,g='near',thr=DAYWET)=>{const f=total(a,len),m=mr.map(f).filter(v=>v!=null);return{n:m.length,wet:m.filter(v=>v>=thr).length,...fix(odds(groups(f),thr,null),g)}};
  const days=[...new Set(times.map(t=>t.slice(0,10)))].filter(x=>x>=now.slice(0,10)).slice(0,10).map((x,k)=>{const a=times.indexOf(x+'T00:00'),hs=hours.filter(h=>h.t.startsWith(x));if(a<0||hs.length<20)return null;const u=k?0:+now.slice(11,13),p=period(a+u,24-u,k>3?'far':'near');if(!p.n)return null;
   const fl=hs.map(h=>h.feels??h.temp),lit=hs.filter(h=>+h.t.slice(11,13)>=7&&+h.t.slice(11,13)<=20);
   return{x,...p,hs,hi:Math.max(...fl),lo:Math.min(...fl),kind:agreedKind(lit.flatMap(h=>h.codes),p.c>=.475?1:0)}}).filter(Boolean);
  const q=[];(d.q15?.time||[]).forEach((t,i)=>{if(t>nowS.slice(0,16)&&q.length<8&&d.q15.precipitation[i]!=null)q.push({t,mm:d.q15.precipitation[i]})});
  const b=bi.get(now),y=b!=null&&b>=24?d.best.apparent_temperature[b]-d.best.apparent_temperature[b-24]:null;
- return {now,nowS,next,days,q15:q.length==8?q:null,yest:y,d24:next[0]?period(next[0].i,24):null}}
+ return {now,nowS,next,days,q15:q.length==8?q:null,yest:y,off:d.off,period,d24:next[0]?period(next[0].i,24):null}}
 
 /* CORE-END */
 function hero(z){const D=sel?z.days[sel]:null,T=view=='ten'?sayDays(z.days):D&&sel>=FAR?sayFar(D):sayHours(D?D.hs:z.next.slice(0,24),D||z.d24||{c:0});
@@ -202,7 +206,7 @@ function words(h){if(h.kind=='rain')return h.mm>=4?'Heavy rain':h.mm>=1?'Rain':'
 let view='day',sel=0,open=false;
 function drawDay(){const z=Z;if(!z)return;if(sel>=z.days.length)sel=0;hero(z);$('hero').classList.toggle('slim',sel>0);drawSky(z);const D=sel?z.days[sel]:null,o=D||z.d24,H=D?D.hs:z.next.slice(0,24);
  $('chips').hidden=$('back').hidden=!sel;$('chips').innerHTML=z.days.map((q,i)=>!i?'':`<button aria-pressed="${i==sel}">${fmt(q.x,{weekday:'short',day:'numeric'})}<span>${esc(pct(q.c))}</span></button>`).join('');[...$('chips').children].forEach((b,i)=>b.onclick=()=>{sel=i+1;open=false;const x=$('chips').scrollLeft;drawDay();$('chips').scrollLeft=x});
- $('diff').hidden=sel>0||!$('diff').dataset.has;$('far').hidden=sel<FAR;$('dt').textContent=D?'Rain':'Rain in the next 24 hours';
+ drawGo();$('diff').hidden=sel>0||!$('diff').dataset.has;$('far').hidden=sel<FAR;$('dt').textContent=D?'Rain':'Rain in the next 24 hours';
  $('odds').innerHTML=`<div class="big"><div><strong>${esc(pct(o.c))}</strong><span class="mute">chance of rain</span></div><p class="say">${esc(saySum(o))}</p></div>
  <div class="split" role="img" aria-label="${o.wet} of ${o.n} models say rain">${Array.from({length:o.n},(_,i)=>`<i class="${i<o.wet?'on':''}"></i>`).join('')}</div><div class="keys"><b>${o.wet} ${o.wet==1?'model says':'models say'} rain</b><span>${o.n-o.wet} ${o.n-o.wet==1?'says':'say'} dry</span></div>`;
  const q=!D&&z.q15;$('mins').hidden=!q;if(q){const on=.05,w=q.findIndex(v=>v.mm>=on),e=q.findIndex(v=>v.mm<on),mx=Math.max(.6,...q.map(v=>v.mm)),left=k=>Math.max(5,Math.round((Date.parse(q[k].t+'Z')-9e5-Date.parse(z.nowS.slice(0,16)+'Z'))/3e5)*5);
@@ -213,6 +217,43 @@ function drawDay(){const z=Z;if(!z)return;if(sel>=z.days.length)sel=0;hero(z);$(
 function chart(H){const s=$('chart'),W=s.clientWidth;if(!W||H.length<2)return;const n=H.length,x=i=>14+(W-28)*(i+.5)/n,v=H.map(h=>h.feels??h.temp),lo=Math.min(...v),hi=Math.max(...v),y=t=>28+52*(1-(t-lo)/Math.max(4,hi-lo)),bw=(W-28)/n*.7;
  s.setAttribute('viewBox',`0 0 ${W} 190`);s.setAttribute('aria-label',`Feels like from ${r(lo)} to ${r(hi)} degrees. Highest hourly rain chance ${pct(Math.max(...H.map(h=>h.c)))}.`);
  s.innerHTML=`<path d="M14 166H${W-14}" stroke="var(--line)"/>`+H.map((h,i)=>{const b=Math.max(2,h.c*66);return`<rect x="${x(i)-bw/2}" y="${166-b}" width="${bw}" height="${b}" rx="${Math.min(3,b/2)}" fill="var(--rain)" opacity="${h.c<.1?.25:.35+h.c*.65}"/>`}).join('')+`<path d="${v.map((t,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(t).toFixed(1)).join('')}" fill="none" stroke="#f0a400" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`+H.map((h,i)=>i%4==1?`<text x="${x(i)}" y="${y(v[i])-10}" font-weight="700">${r(v[i])}°</text><text class="m" x="${x(i)}" y="184">${hh(h.t).slice(0,2)}</text>`:'').join('')}
+/* going out: what to wear, from the coldest it will feel while out. Each person has a shift in degrees, learned from "too cold" and "too warm" */
+const WEAR=[[0,'thermal top, thick jumper, heavy winter coat, hat, scarf and gloves'],[5,'thick jumper, heavy winter coat, scarf and gloves'],[10,'jumper, warm coat and scarf'],[14,'jumper and jacket'],[18,'long sleeves and a light jacket'],[22,'T-shirt and a light layer'],[27,'T-shirt or something light'],[99,'your lightest, loosest clothes']];
+const band=t=>WEAR.findIndex(w=>t<w[0]),PROOF=[['heavy winter coat','waterproof winter coat'],['warm coat','warm waterproof coat'],['light jacket','light waterproof jacket'],['jacket','waterproof jacket'],['light layer','light waterproof']];
+let who=store.get('who','me'),folk={me:{s:0,n:0},two:{s:0,n:0},...store.get('folk',{})},goOpen=false,out=null,thanks='';
+const twoName=()=>store.get('twoName','')||'Your wife',team=w=>w=='both'?['me','two']:[w],called=k=>k=='me'?'You':twoName();
+function outing(z,a,b,w){const i=z.next.findIndex(h=>h.t==a),j=z.next.findIndex(h=>h.t==b);if(i<0||j<=i)return null;const H=z.next.slice(i,j),T=z.next.slice(i,j+1).map(h=>({t:h.t,f:h.feels??h.temp})),lo=T.reduce((m,h)=>h.f<m.f?h:m),hi=T.reduce((m,h)=>h.f>m.f?h:m),A=T[0],B=T.at(-1);
+ const o=z.period(z.next[i].i,j-i,'hour',WET),c=Math.max(o.c??0,...H.map(h=>h.c||0)),mm=o.mm??0,worst=Math.max(0,...H.filter(h=>h.c>=.25).map(h=>h.mm||0)),gust=Math.max(...H.map(h=>h.gust||0)),snow=H.some(h=>h.kind=='snow'),wet=c>=.475,proof=wet&&(mm>=2||worst>=2||gust>=45||snow);
+ const d=x=>r(x.f)+'°',now=a==z.next[0].t,go=now?'now':'when you leave',by=x=>x==B?`by ${clock(x.t)}`:`around ${clock(x.t)}`;
+ const feel=r(hi.f)-r(lo.f)<2?`About ${d(A)} the whole time`:lo==A||r(A.f)==r(lo.f)?`${d(A)} ${go}, up to ${d(hi)} ${by(hi)}`:hi==A||r(A.f)==r(hi.f)?`${d(A)} ${go}, down to ${d(lo)} ${by(lo)}`:`${d(A)} ${go}, between ${d(lo)} and ${d(hi)} while you’re out`;
+ const kit=k=>{let t=WEAR[band(lo.f+folk[k].s)][1];if(proof){const p=PROOF.find(q=>t.includes(q[0]));t=p?t.replace(p[0],p[1]):t+', plus a light waterproof'}return cap(t)};
+ const P=team(w).map(k=>[called(k),kit(k),band(lo.f+folk[k].s)]),rows=P.length==2&&P[0][1]==P[1][1]?[['Both of you',P[0][1]]]:P.map(p=>p.slice(0,2));
+ if(band(hi.f)-band(lo.f)>=2)rows.push(['Layers','Yes: you’ll want to take some off']);
+ rows.push(['Umbrella',snow&&wet?'Snow likely, so a hood is better':wet?gust>=45?`Too windy for one (gusts of ${Math.round(gust/5)*5} km/h): wear a hood`:mm>=4||worst>=4?'Yes, a sturdy one':'Yes':c>=.25?'Pack a small one, just in case':c>=.1?'Leave it, rain is unlikely':'No need']);
+ if(snow&&wet)rows.push(['Shoes','Warm, waterproof boots']);else if(wet&&(mm>=1||worst>=1))rows.push(['Shoes','Waterproof']);
+ const uv=Math.max(0,...H.map(h=>h.uv||0));if(uv>=3)rows.push(['Sun','Sunglasses and sun cream']);
+ return{feel,rows,rain:c<.05?'No rain expected':`${pct(c)} chance of ${snow&&wet?'snow':'rain'}`,bands:Object.fromEntries(team(w).map((k,x)=>[k,P[x][2]]))}}
+const kitHTML=v=>`<p class="feel">${esc(v.feel)}</p><p class="mute" style="margin:-4px 0 10px">${esc(v.rain)}</p><dl class="kit">${v.rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
+const dayName=(z,t)=>{const n=z.nowS.slice(0,10),x=t.slice(0,10);return x==n?'today':x==addD(n,1)?'tomorrow':fmt(x,{weekday:'long'})};
+function drawGo(){const z=Z,g=$('go');drawRate();g.hidden=!z||sel>0;if(g.hidden)return;const p=places[cur],pl=demo?null:store.get('plan',null),mine=pl&&!goOpen&&snapKey(pl)==snapKey(p)&&Date.now()<pl.end;
+ if(mine){const a=pl.a<z.next[0].t?z.next[0].t:pl.a,v=outing(z,a,pl.b,pl.who);if(v){pl.bands=v.bands;store.set('plan',pl);
+   g.innerHTML=`<b>Going out ${dayName(z,pl.a)}, ${hh(pl.a)} to ${hh(pl.b)}</b>${kitHTML(v)}<button class="link" id="gedit">Change</button><button class="link" id="gdrop">Remove</button>`;$('gedit').onclick=()=>{out={a,b:pl.b};who=pl.who;goOpen=true;drawGo()};$('gdrop').onclick=()=>{store.set('plan',null);drawGo()};return}}
+ if(!goOpen){g.innerHTML='<button class="open" aria-expanded="false"><span><b>Going out?</b><span class="mute">What to wear, and umbrella or not</span></span><i aria-hidden="true">›</i></button>';g.firstChild.onclick=()=>{goOpen=true;thanks='';drawGo()};return}
+ const N=z.next,lim=addD(N[0].t,2)+'T00:00',A=N.slice(0,-1).filter(h=>h.t<lim);if(!out||!A.some(h=>h.t==out.a))out={a:N[0].t,b:null};const i=N.findIndex(h=>h.t==out.a),B=N.slice(i+1,i+17);if(!B.some(h=>h.t==out.b))out.b=(B[2]||B.at(-1)).t;
+ const opts=(L,v,now)=>{const D=[...new Set(L.map(h=>h.t.slice(0,10)))];return D.map(x=>`<optgroup label="${cap(dayName(z,x))}">${L.filter(h=>h.t.startsWith(x)).map(h=>`<option value="${h.t}"${h.t==v?' selected':''}>${now&&h==N[0]?'Now':(x>N[0].t.slice(0,10)?cap(dayName(z,x)).slice(0,dayName(z,x)=='tomorrow'?8:3)+' ':'')+hh(h.t)}</option>`).join('')}</optgroup>`).join('')};
+ const v=outing(z,out.a,out.b,who),L=k=>{const s=folk[k].s;return`${called(k)}: ${!folk[k].n?'nothing yet':Math.abs(s)<.5?'the standard guide suits '+(k=='me'?'you':'them'):`dressed ${s>0?'lighter':'warmer'} than standard, by about ${r(Math.abs(s))}°`}`};
+ g.innerHTML=`<button class="open" aria-expanded="true"><b>Going out?</b><i aria-hidden="true" style="font-size:15px;font-weight:700">Close</i></button><div class="two"><div><label for="ga">Leaving</label><select id="ga">${opts(A,out.a,1)}</select></div><div><label for="gb">Back</label><select id="gb">${opts(B,out.b)}</select></div></div>
+ <div class="seg" role="group" aria-label="Who is going">${[['me','Me'],['two',store.get('twoName','')||'My wife'],['both','Both']].map(([k,t])=>`<button data-w="${k}" aria-pressed="${who==k}">${esc(t)}</button>`).join('')}</div><div aria-live="polite">${kitHTML(v)}</div>
+ ${demo?'':'<button class="btn" id="gsave">Save this outing</button><p class="small" style="margin-top:8px">Keeps the advice up to date here. Afterwards, tell it how warm you were and it learns.</p>'}<details><summary>Names and what it has learned</summary><p class="small">${esc(L('me'))}<br>${esc(L('two'))}</p><label for="gname" style="margin-top:10px">Name for the second person</label><input id="gname" autocomplete="off" maxlength="20" placeholder="Your wife" value="${esc(store.get('twoName',''))}">${folk.me.n||folk.two.n?'<button class="link" id="greset">Forget what it has learned</button>':''}</details>`;
+ g.querySelector('.open').onclick=()=>{goOpen=false;drawGo()};$('ga').onchange=e=>{const len=N.findIndex(h=>h.t==out.b)-i,k=N.findIndex(h=>h.t==e.target.value);out={a:e.target.value,b:(N[k+len]||N.at(-1)).t};drawGo();$('ga').focus()};$('gb').onchange=e=>{out.b=e.target.value;drawGo();$('gb').focus()};
+ g.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{who=b.dataset.w;store.set('who',who);drawGo();g.querySelector(`[data-w=${who}]`).focus()});$('gname').onchange=e=>{store.set('twoName',e.target.value.trim());drawGo()};
+ if($('greset'))$('greset').onclick=()=>{folk={me:{s:0,n:0},two:{s:0,n:0}};store.set('folk',folk);drawGo()};
+ if($('gsave'))$('gsave').onclick=()=>{store.set('plan',{lat:p.lat,lon:p.lon,a:out.a,b:out.b,end:Date.parse(out.b+'Z')-z.off*1000,who,bands:v.bands,left:team(who)});goOpen=false;thanks='';drawGo()}}
+/* afterwards: 1 question for each person who went. Early answers count for more */
+function drawRate(){const e=$('rate'),pl=demo?null:store.get('plan',null),late=pl?Date.now()-pl.end:-1;if(late>1728e5)store.set('plan',null);const ask=late>=0&&late<=1728e5&&pl.left.length;e.hidden=sel>0||!ask&&!thanks;if(e.hidden)return;
+ e.innerHTML=(thanks?`<p class="mute">${esc(thanks)}</p>`:'')+(ask?`<b>How warm were you when you went out?</b><p class="mute" style="margin-bottom:6px">${fmt(pl.a,{weekday:'long'})}, ${hh(pl.a)} to ${hh(pl.b)}</p>${pl.left.map(k=>`<p>${esc(called(k))}</p><div class="seg" role="group" aria-label="${esc(called(k))}">${[['-1','Too cold'],['0','Just right'],['1','Too warm']].map(([v,t])=>`<button data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>`).join('')}<button class="link" id="rskip">Skip</button>`:'');
+ e.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=+b.dataset.v,f=folk[k],q=pl.bands[k],stuck=v>0&&q==WEAR.length-1||v<0&&q==0;if(!stuck)f.s=Math.max(-8,Math.min(8,f.s+v*Math.max(.75,2.5/(1+.35*f.n))));f.n++;store.set('folk',folk);pl.left=pl.left.filter(x=>x!=k);store.set('plan',pl.left.length?pl:null);
+  thanks=v?`Thanks. It will suggest ${v>0?'lighter':'warmer'} clothes for ${k=='me'?'you':twoName()=='Your wife'?'your wife':twoName()} from now on.`:'Thanks, noted.';drawGo()});if($('rskip'))$('rskip').onclick=()=>{store.set('plan',null);drawGo()}}
 /* what changed: the forecast is kept on this device every few hours and compared with the one from about a day ago */
 const snapKey=p=>'snap_'+p.lat.toFixed(3)+'_'+p.lon.toFixed(3);
 function keepSnap(z,p){const a=store.get(snapKey(p),[]).filter(q=>Date.now()-q.at<2592e5);if(!a.length||Date.now()-a.at(-1).at>108e5){a.push({at:Date.now(),on:z.nowS.slice(0,16),d:Object.fromEntries(z.days.slice(1,8).map(q=>[q.x,[+q.c.toFixed(2),Math.round(q.hi)]]))});store.set(snapKey(p),a.slice(-20))}}
@@ -288,7 +329,7 @@ function sample(){const off=-new Date().getTimezoneOffset()*60,d0=localNow(off).
   return{id,h:{time,temperature_2m:time.map((_,i)=>i<lim?T(i)+(k-2.5)*.5:null),precipitation:time.map((_,i)=>i<lim?P(i):null),weather_code:time.map((_,i)=>i<lim?(P(i+1)>=.2?61:[1,2,3,2][(i/9|0)%4]):null),wind_gusts_10m:time.map((_,i)=>i<lim?18+10*Math.sin(i/11)+k:null)}}});
  const rnd=k=>{const v=Math.sin(k*127.1+3)*43758.5;return v-Math.floor(v)},ens=[[51,264],[40,180]].map(([n,lim],e)=>({time,runs:Array.from({length:n},(_,k)=>{const on=rnd(k+e*60)<.72,sh=(rnd(k+7+e*60)-.5)*5,sc=.4+rnd(k+19)*1.4;return time.map((_,i)=>{if(i>=lim)return null;let v=0;for(const [c,w,a,p] of [[nowH+6,3,2.6,.8],[nowH+31,2,.9,.35],[92,6,3.5,.75],[170,5,2,.4]]){if(rnd(k*3+c)>p)continue;const x=(i-c-sh)/w;v+=Math.max(0,1-x*x)*a*sc}return Math.round(v*10)/10})})}));
  const bt=[...Array.from({length:24},(_,i)=>addD(d0,-1)+'T'+String(i).padStart(2,'0')+':00'),...time],q0=Math.floor((Date.now()+off*1000)/9e5),qt=Array.from({length:12},(_,i)=>new Date((q0+i)*9e5).toISOString().slice(0,16));
- return{at:Date.now(),off,models,ens,q15:{time:qt,precipitation:qt.map((_,i)=>[0,0,0,.1,.3,.5,.4,.2,.1,0,0,0][i])},best:{time:bt,temperature_2m:bt.map((_,i)=>T(i-24)-(i<24?3:0)),apparent_temperature:bt.map((_,i)=>T(i-24)-2.4),is_day:bt.map((_,i)=>+(i%24>7&&i%24<17))},cur:{temperature_2m:T(nowH),apparent_temperature:T(nowH)-2.4,is_day:+(nowH>7&&nowH<17)}}}
+ return{at:Date.now(),off,models,ens,q15:{time:qt,precipitation:qt.map((_,i)=>[0,0,0,.1,.3,.5,.4,.2,.1,0,0,0][i])},best:{time:bt,temperature_2m:bt.map((_,i)=>T(i-24)-(i<24?3:0)),apparent_temperature:bt.map((_,i)=>T(i-24)-2.4),is_day:bt.map((_,i)=>+(i%24>7&&i%24<17)),uv_index:bt.map((_,i)=>i%24>7&&i%24<17?1:0)},cur:{temperature_2m:T(nowH),apparent_temperature:T(nowH)-2.4,is_day:+(nowH>7&&nowH<17)}}}
 
 /* places */
 async function find(q){const j=await getJSON(url('https://geocoding-api.open-meteo.com/v1/search',{name:q,count:6,language:'en'}));return(j.results||[]).map(x=>({name:x.name,sub:[x.admin1,x.country].filter((v,i,a)=>v&&v!=x.name&&a.indexOf(v)==i).join(', '),lat:x.latitude,lon:x.longitude}))}
