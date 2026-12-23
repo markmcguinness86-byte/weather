@@ -1,7 +1,7 @@
 // Runs on GitHub every hour. 1) Sends a morning briefing. 2) Sends a notification before rain is likely. 3) Once a day, checks past forecasts and corrects the app's percentages.
 const BRIEFING = true;   // false turns the morning briefing off
 // Regular times for the briefing. The app keeps yours on your phone, where this can't see them, so change them here too.
-const DAY = { dog: true, name: '', times: ['07:00', '12:00', '17:00', '22:00'], trips: [{ n: '08:30', t: '08:30', on: 'week' }, { n: '18:00', t: '18:00', on: 'week' }] };   // on: week, end or all
+const DAY = { dog: true, name: 'Topolina', times: ['07:00', '12:00', '17:00', '22:00'], trips: [{ n: '08:30', t: '08:30', on: 'week' }, { n: '18:00', t: '18:00', on: 'week' }] };   // on: week, end or all
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const TOPIC = (process.env.NTFY_TOPIC || '').trim(), MANUAL = process.env.EVENT === 'workflow_dispatch';
@@ -45,7 +45,7 @@ export function brief(z, change = '') {
   const c = z.days[0].c, lines = [`Feels like ${low(o.feel)}.${c >= .1 ? ` ${pct(c)} chance of rain today.` : ''}`, `Wear: ${low(get('You'))}.${get('Layers') ? ' Layers will help.' : ''}`, `Umbrella: ${low(get('Umbrella'))}.${get('Shoes') ? ` Shoes: ${low(get('Shoes'))}.` : ''}`];
   const now = z.next[0].t.slice(11, 13), I = dayItems(z, DAY, day).filter(q => q.t.slice(0, 2) >= now), T = I.filter(q => !q.dog), w = I.find(q => q.walk), f = h => Math.round(h.feels ?? h.temp) + '°';
   if (T.length) lines.push(T.map(q => `${q.t}: ${f(q.h)}, ${q.h.c >= 0.25 ? pct(q.h.c) + ' chance of rain' : 'dry'}`).join('. ') + '.');
-  if (w) lines.push(`Best dog walk: ${w.t}, ${f(w.h)}.`);
+  if (w) lines.push(`${DAY.name ? DAY.name + '’s best walk' : 'Best dog walk'}: ${w.t}, ${f(w.h)}.`);
   if (change) lines.push(change);
   if (!a.all) lines.push(`Sunset ${at(a.set, z)}.${b.all ? '' : ` The day is ${low(longer(a.len - b.len, 'yesterday'))}.`}`);
   return { title: 'Today: ' + low(S.head), message: lines.join('\n'), tags: [c >= .475 ? 'umbrella' : c >= .25 ? 'closed_umbrella' : 'sunny'] };
