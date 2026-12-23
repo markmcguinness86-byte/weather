@@ -1,0 +1,29 @@
+name: Weather alerts
+on:
+  schedule:
+    - cron: "23 5-20 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: weather-alerts
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node alerts.mjs
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          EVENT: ${{ github.event_name }}
+      - name: Save the forecast record
+        if: always()
+        run: |
+          git add record.json calibration.json 2>/dev/null || git add record.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git config user.name "weather-bot"
+          git config user.email "weather-bot@users.noreply.github.com"
+          git commit -m "Update forecast record"
+          git pull --rebase
+          git push
