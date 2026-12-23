@@ -34,9 +34,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 #chips{display:flex;gap:6px;overflow-x:auto;margin:14px -18px 0;padding:0 18px;scrollbar-width:none}#chips button{flex:none;padding:4px 13px;border-radius:12px;background:var(--fill);font-size:14px;font-weight:600;line-height:1.25;min-height:50px}#chips button span{display:block;color:var(--rain);font-size:13px}#chips button[aria-pressed=true]{background:var(--rain);color:light-dark(#fff,#0b1622)}#chips button[aria-pressed=true] span{color:inherit}
 .big{display:flex;gap:28px;align-items:flex-start;margin:10px 0 16px}.big strong{font-size:50px;line-height:1;letter-spacing:-1px;display:block}.big>:first-child strong{color:var(--rain)}.big>:first-child{flex:none}.big .say{font-size:19px;line-height:1.3;font-weight:600;align-self:center;text-wrap:balance}
 .split{display:flex;gap:3px;height:14px}.split i{border-radius:4px;background:var(--fill);border:1px solid var(--line)}.split i.on{background:var(--rain);border-color:var(--rain)}.split i{flex:1}.keys{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}.keys b{color:var(--rain)}
+#diff{margin-top:18px;border-radius:14px;background:light-dark(#fff4d6,#3a2f14);padding:12px 14px;font-size:15px;line-height:1.35}#diff b{display:block;margin-bottom:2px}#diff p+p{margin-top:4px}#new{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));max-width:480px;margin:auto;z-index:6;background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 6px 4px 16px;display:flex;justify-content:space-between;align-items:center;font-size:15px}#new button{font-weight:700;padding:0 14px}
 #mins{margin-top:18px;background:var(--fill);border-radius:14px;padding:12px 14px}.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;align-items:end;height:52px;margin-top:10px}.bars i{background:var(--rain);border-radius:4px 4px 0 0;min-height:2px}.bt{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
 #chart{display:block;width:100%;height:190px;margin-top:22px}#chart text{fill:var(--ink);font-size:13px;text-anchor:middle}#chart .m{fill:var(--mute)}
-.hr{display:grid;grid-template-columns:44px 30px 1fr 64px 36px;gap:8px;align-items:center;border-top:1px solid var(--line);min-height:58px;padding:6px 0;font-variant-numeric:tabular-nums}.hr svg{width:30px;height:30px;display:block}.hr b{display:block;line-height:1.25}.hr .r{text-align:right}.hr .f{font-size:19px;font-weight:700;display:block;line-height:1.2}.ch{color:var(--rain)}.low{color:var(--mute)}
+.hr.calm{min-height:46px}.hr{display:grid;grid-template-columns:44px 30px 1fr 64px 36px;gap:8px;align-items:center;border-top:1px solid var(--line);min-height:58px;padding:6px 0;font-variant-numeric:tabular-nums}.hr svg{width:30px;height:30px;display:block}.hr b{display:block;line-height:1.25}.hr .r{text-align:right}.hr .f{font-size:19px;font-weight:700;display:block;line-height:1.2}.ch{color:var(--rain)}.low{color:var(--mute)}
 #days button{width:100%;text-align:left;border-top:1px solid var(--line);display:grid;grid-template-columns:56px 28px 126px 1fr;align-items:center;gap:8px;min-height:60px;padding:6px 0;font-variant-numeric:tabular-nums}#days button>b{white-space:nowrap}#days svg{width:30px;height:30px;display:block}#days .c{font-weight:700;color:var(--rain);white-space:nowrap}#days .low{color:var(--mute)}
 .pips{display:inline-flex;gap:2px;vertical-align:middle}.pips i,.key i{display:inline-block;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--rain)}.pips .on,.key .on{background:var(--rain)}.hd{font-weight:700;font-size:17px;padding:22px 0 8px}
 .small{font-size:13px;color:var(--mute);line-height:1.2}
@@ -45,7 +46,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 input{width:100%;height:46px;font-size:16px;border:1px solid var(--line);background:var(--fill);border-radius:11px;padding:0 12px;-webkit-appearance:none}label{font-size:14px;color:var(--mute);display:block}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.btn{background:var(--rain);color:light-dark(#fff,#0b1622);border-radius:12px;padding:0 18px;font-weight:700;width:100%}.alt{background:var(--fill);color:var(--ink)}
 .trip{border-top:1px solid var(--line);padding:16px 0}.trip header{display:flex;justify-content:space-between;gap:10px;align-items:start}.tdays{display:flex;gap:4px;overflow-x:auto;padding:10px 0 4px}.tdays div{flex:0 0 78px;text-align:center;background:var(--fill);border-radius:10px;padding:8px 2px;font-size:13px}.tdays svg{width:32px;height:32px;display:block;margin:2px auto}
-footer{padding:30px 0 10px;font-size:13px;color:var(--mute)}footer a{color:inherit}
+footer p{margin:10px 0 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px;color:var(--rain)}footer{padding:30px 0 10px;font-size:13px;color:var(--mute)}footer a{color:inherit}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}nav button{flex:1;max-width:180px;height:58px;color:var(--mute);font-weight:600}nav button[aria-current=page]{color:var(--rain);box-shadow:inset 0 3px var(--rain)}
 .page{padding-top:env(safe-area-inset-top)}.page h1{font-size:34px;padding-top:26px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -59,27 +60,32 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
   <p id="when" hidden></p><h1 id="head" aria-live="polite">Asking the forecast models</h1><p id="agree"></p><dl id="stats"></dl><div id="note" hidden></div>
  </div></div>
  <div class="wrap" id="body" hidden>
+  <div id="diff" hidden></div>
   <div id="vday"><button id="back" hidden>‹ All 10 days</button><div id="chips" role="group" aria-label="Choose a day"></div>
-   <section style="padding-top:22px"><h2 id="dt"></h2><div id="odds"></div><div id="mins" hidden></div><svg id="chart" role="img"></svg><p class="small" style="text-align:center">Line: feels like. Bars: chance of rain.</p></section>
+   <div id="mins" hidden></div><section style="padding-top:22px"><h2 id="dt"></h2><div id="odds"></div><svg id="chart" role="img"></svg><p class="small" style="text-align:center">Line: feels like. Bars: chance of rain.</p></section>
    <section><h2>Hour by hour</h2><p id="far" class="sub" style="margin-bottom:0" hidden>A rough guide only: exact hours aren’t reliable this far ahead.</p><p class="sub key">Each dot is a weather model: <i class="on"></i> says rain, <i></i> says dry.</p><div id="hours"></div><button class="btn alt" id="more" style="margin-top:12px"></button></section></div>
   <div id="vten" hidden><section style="padding-top:22px"><p class="sub key" style="margin-top:0">Tap a day for the hours. Each dot is a weather model: <i class="on"></i> says rain, <i></i> says dry.</p><div id="days"></div></section></div>
-  <footer><p style="margin-bottom:8px">Every temperature is how it will feel, not the thermometer reading.</p><p>The rain chance is this app’s own estimate. It blends up to 91 ensemble runs from ECMWF and ICON with the individual models, and hasn’t been checked against past weather. Totals for a day: a few drops is under 1 mm, a little is under 4, a fair bit is under 10, a lot is under 25, and a soaking is more. Today counts only the hours still to come.</p><p style="margin-top:8px">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combined and summarised here. Not for safety decisions: check official warnings in severe weather.</p><p style="margin-top:8px">Version 10, 22 December 2026</p></footer>
+  <footer><details><summary>How this works</summary><p>Every temperature is how it will feel, not the thermometer reading.</p><p>The rain chance is this app’s own estimate. It blends up to 91 ensemble runs from ECMWF and ICON with the individual models. For Rome it corrects itself over time, by comparing past forecasts with the weather that followed.</p><p>Totals for a day: a few drops is under 1 mm, a little is under 4, a fair bit is under 10, a lot is under 25, and a soaking is more. Today counts only the hours still to come.</p></details><p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), combined and summarised here. Not for safety decisions: check official warnings in severe weather.</p><p>Version 11, 23 December 2026</p></footer>
  </div>
 </main>
 <main id="v-trips" class="page wrap" hidden>
  <h1>Trips</h1><p class="sub">A daily forecast for the next 16 days. Further ahead, what those dates are usually like. Temperatures are how it will feel.</p>
- <form id="tripform"><label for="tq">Where</label><input id="tq" autocomplete="off" placeholder="Kyoto" required>
+ <div id="trips" style="margin-bottom:22px"></div><button class="btn alt" id="addtrip" hidden>Add a trip</button><form id="tripform"><label for="tq">Where</label><input id="tq" autocomplete="off" placeholder="Kyoto" required>
  <div class="two"><div><label for="ta">From</label><input id="ta" type="date" required></div><div><label for="tb">To</label><input id="tb" type="date" required></div></div>
- <button class="btn">Find place</button></form><p id="tmsg" class="sub" role="status"></p><div id="tres"></div><div id="trips" style="margin-top:22px"></div>
+ <button class="btn">Find place</button></form><p id="tmsg" class="sub" role="status"></p><div id="tres"></div>
 </main>
 <main id="v-places" class="page wrap" hidden>
  <div class="top" style="padding-top:20px"><h1 style="padding:0">Places</h1><button id="done" class="btn" style="width:auto">Done</button></div><p class="sub">Tap one to see its forecast. Saved only on this device.</p>
+ <div id="places" style="margin:6px 0 26px"></div>
  <form id="placeform"><label for="pq">Add a place</label><input id="pq" autocomplete="off" placeholder="Town or city" required><button class="btn" style="margin-top:10px">Search</button></form>
- <button class="btn alt" id="geo" style="margin-top:10px">Use my location</button><p id="pmsg" class="sub" role="status"></p><div id="pres"></div><div id="places" style="margin-top:22px"></div><p class="small" style="padding:26px 0">Version 10, 22 December 2026</p>
+ <button class="btn alt" id="geo" style="margin-top:10px">Use my location</button><p id="pmsg" class="sub" role="status"></p><div id="pres"></div><p class="small" style="padding:26px 0">Version 11, 23 December 2026</p>
 </main>
+<div id="new" role="status" hidden><span>A new version is ready</span><button id="load">Load it</button></div>
 <nav aria-label="Sections"><button data-v="day" aria-current="page">24 Hours</button><button data-v="ten">Next 10 Days</button><button data-v="trips">Trips</button></nav>
 <script>
 {
+/* CORE-START: alerts.mjs runs this part too, so alerts and app always agree */
+let Z=null,CAL=null;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('aw_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('aw_'+k,JSON.stringify(v))}catch{}}};
 const API='https://api.open-meteo.com/v1/forecast',WET=.2,DAYWET=.5,TRIPWET=1;
@@ -164,25 +170,28 @@ function sayDays(D){const nm=q=>{const i=D.indexOf(q);return i==0?'today':i==1?'
  const sh=q=>{const i=D.indexOf(q);return i==0?'today':i==1?'tomorrow':fmt(q.x,{weekday:'short',day:'numeric'})},tot=D.filter(q=>q.c>=.25).reduce((a,q)=>(q.mm||0)>(a?.mm||0)?q:a,null),wm=big||tot;
  return{head:rain.slice(0,-1),sub:[sub,d>=3?'Turning warmer later on.':d<=-3?'Turning colder later on.':''].filter(Boolean).join(' '),stats:[['Warmest',r(mx.hi)+'°',sh(mx)],['Coldest',r(mn.lo)+'°',sh(mn)],wm?['Wettest',cap(lots(wm.mm)),sh(wm)]:['Wettest','None','all dry']]}}
 
+/* quiet correction from the record of past forecasts (calibration.json). Without one, nothing changes. */
+function fix(o,g){const k=CAL?.[g];if(!k||o.c==null)return o;const x=k[0]+k[1]*Math.log(o.c/(1-o.c));return{...o,c:Math.min(.98,Math.max(.02,1/(1+Math.exp(-x))))}}
 function digest(d){
  const nowS=localNow(d.off),now=nowS.slice(0,13)+':00',ms=d.models.map(m=>({...m,ix:new Map(m.h.time.map((t,i)=>[t,i]))})),es=(d.ens||[]).map(e=>({...e,ix:new Map(e.time.map((t,i)=>[t,i]))}));
  const times=ms.reduce((a,m)=>m.h.time.length>a.length?m.h.time:a,[]),bi=new Map((d.best?.time||[]).map((t,i)=>[t,i]));
  const mr=ms.map(m=>times.map(t=>{const i=m.ix.get(t);return i==null?null:m.h.precipitation[i+1]??null})); /* totals cover the hour before the stamp, so use the next stamp */
  const er=es.map(e=>e.runs.map(a=>times.map(t=>{const i=e.ix.get(t);return i==null?null:a[i+1]??null})));
  const groups=f=>{const v=mr.map(f);return[[4*Math.min(1,v.filter(x=>x!=null).length/5),v],...er.map(e=>[3,e.map(f)])]}; /* models lose weight when fewer than 5 reach that far */
- const hours=times.map((t,i)=>{const at=k=>ms.map(m=>{const j=m.ix.get(t);return j==null?null:m.h[k]?.[j]??null}),mm=mr.map(a=>a[i]).filter(v=>v!=null),b=bi.get(t),o=odds(groups(a=>a[i]),WET,b!=null?d.best.precipitation_probability?.[b+1]:null);
+ const hours=times.map((t,i)=>{const at=k=>ms.map(m=>{const j=m.ix.get(t);return j==null?null:m.h[k]?.[j]??null}),mm=mr.map(a=>a[i]).filter(v=>v!=null),b=bi.get(t),o=fix(odds(groups(a=>a[i]),WET,b!=null?d.best.precipitation_probability?.[b+1]:null),'hour');
   return {i,t,n:mm.length,wet:mm.filter(v=>v>=WET).length,...o,temp:med(at('temperature_2m')),gust:med(at('wind_gusts_10m')),codes:at('weather_code'),kind:agreedKind(at('weather_code'),o.c>=.475?1:0),
    feels:b!=null?d.best.apparent_temperature[b]:null,day:b!=null?!!d.best.is_day[b]:+t.slice(11,13)>6&&+t.slice(11,13)<19}}).filter(h=>h.n&&h.temp!=null);
  const next=hours.filter(h=>h.t>=now);
  const total=(a,len)=>f=>{let s=0,k=0;for(let i=a;i<a+len;i++)if(f[i]!=null){s+=f[i];k++}return k>=len*.9?s:null};
- const period=(a,len)=>{const f=total(a,len),m=mr.map(f).filter(v=>v!=null);return{n:m.length,wet:m.filter(v=>v>=DAYWET).length,...odds(groups(f),DAYWET,null)}};
- const days=[...new Set(times.map(t=>t.slice(0,10)))].filter(x=>x>=now.slice(0,10)).slice(0,10).map((x,k)=>{const a=times.indexOf(x+'T00:00'),hs=hours.filter(h=>h.t.startsWith(x));if(a<0||hs.length<20)return null;const u=k?0:+now.slice(11,13),p=period(a+u,24-u);if(!p.n)return null;
+ const period=(a,len,g='near')=>{const f=total(a,len),m=mr.map(f).filter(v=>v!=null);return{n:m.length,wet:m.filter(v=>v>=DAYWET).length,...fix(odds(groups(f),DAYWET,null),g)}};
+ const days=[...new Set(times.map(t=>t.slice(0,10)))].filter(x=>x>=now.slice(0,10)).slice(0,10).map((x,k)=>{const a=times.indexOf(x+'T00:00'),hs=hours.filter(h=>h.t.startsWith(x));if(a<0||hs.length<20)return null;const u=k?0:+now.slice(11,13),p=period(a+u,24-u,k>3?'far':'near');if(!p.n)return null;
   const fl=hs.map(h=>h.feels??h.temp),lit=hs.filter(h=>+h.t.slice(11,13)>=7&&+h.t.slice(11,13)<=20);
   return{x,...p,hs,hi:Math.max(...fl),lo:Math.min(...fl),kind:agreedKind(lit.flatMap(h=>h.codes),p.c>=.475?1:0)}}).filter(Boolean);
  const q=[];(d.q15?.time||[]).forEach((t,i)=>{if(t>nowS.slice(0,16)&&q.length<8&&d.q15.precipitation[i]!=null)q.push({t,mm:d.q15.precipitation[i]})});
  const b=bi.get(now),y=b!=null&&b>=24?d.best.apparent_temperature[b]-d.best.apparent_temperature[b-24]:null;
  return {now,nowS,next,days,q15:q.length==8?q:null,yest:y,d24:next[0]?period(next[0].i,24):null}}
 
+/* CORE-END */
 function hero(z){const D=sel?z.days[sel]:null,T=view=='ten'?sayDays(z.days):D&&sel>=FAR?sayFar(D):sayHours(D?D.hs:z.next.slice(0,24),D||z.d24||{c:0});
  if(view=='day'){const y=D?D.hi-z.days[0].hi:z.yest;if(y!=null){const n=Math.round(y);T.stats.push([D?'Vs today':'Vs yesterday',n?Math.abs(n)+'°':'Same',n?(n>0?'warmer':'colder'):'temperature'])}}
  $('when').hidden=view=='day'&&!D;$('when').textContent=view=='ten'?'Next 10 days':D?fmt(D.x,{weekday:'long',day:'numeric',month:'long'}):'';$('head').textContent=T.head;$('agree').textContent=T.sub;
@@ -190,21 +199,29 @@ function hero(z){const D=sel?z.days[sel]:null,T=view=='ten'?sayDays(z.days):D&&s
 
 const WORD={clear:'Clear',part:'Partly cloudy',cloud:'Cloudy',fog:'Fog',storm:'Thunderstorms'};
 function words(h){if(h.kind=='rain')return h.mm>=4?'Heavy rain':h.mm>=1?'Rain':'Light rain';if(h.kind=='snow')return h.mm>=1.5?'Heavy snow':'Snow';return h.kind=='clear'&&h.day?'Sunny':WORD[h.kind]}
-let view='day',sel=0,open=false,Z=null;
+let view='day',sel=0,open=false;
 function drawDay(){const z=Z;if(!z)return;if(sel>=z.days.length)sel=0;hero(z);$('hero').classList.toggle('slim',sel>0);drawSky(z);const D=sel?z.days[sel]:null,o=D||z.d24,H=D?D.hs:z.next.slice(0,24);
  $('chips').hidden=$('back').hidden=!sel;$('chips').innerHTML=z.days.map((q,i)=>!i?'':`<button aria-pressed="${i==sel}">${fmt(q.x,{weekday:'short',day:'numeric'})}<span>${esc(pct(q.c))}</span></button>`).join('');[...$('chips').children].forEach((b,i)=>b.onclick=()=>{sel=i+1;open=false;const x=$('chips').scrollLeft;drawDay();$('chips').scrollLeft=x});
- $('far').hidden=sel<FAR;$('dt').textContent=D?'Rain':'Rain in the next 24 hours';
+ $('diff').hidden=sel>0||!$('diff').dataset.has;$('far').hidden=sel<FAR;$('dt').textContent=D?'Rain':'Rain in the next 24 hours';
  $('odds').innerHTML=`<div class="big"><div><strong>${esc(pct(o.c))}</strong><span class="mute">chance of rain</span></div><p class="say">${esc(saySum(o))}</p></div>
  <div class="split" role="img" aria-label="${o.wet} of ${o.n} models say rain">${Array.from({length:o.n},(_,i)=>`<i class="${i<o.wet?'on':''}"></i>`).join('')}</div><div class="keys"><b>${o.wet} ${o.wet==1?'model says':'models say'} rain</b><span>${o.n-o.wet} ${o.n-o.wet==1?'says':'say'} dry</span></div>`;
  const q=!D&&z.q15;$('mins').hidden=!q;if(q){const on=.05,w=q.findIndex(v=>v.mm>=on),e=q.findIndex(v=>v.mm<on),mx=Math.max(.6,...q.map(v=>v.mm)),left=k=>Math.max(5,Math.round((Date.parse(q[k].t+'Z')-9e5-Date.parse(z.nowS.slice(0,16)+'Z'))/3e5)*5);
   $('mins').innerHTML=`<b>${w<0?'No rain in the next 2 hours':w>0?`Rain may start in about ${left(w)} minutes`:e<0?'Rain for at least the next 2 hours':`Rain easing in about ${left(e)} minutes`}</b>`+(w<0?'':`<div class="bars">${q.map(v=>`<i style="height:${v.mm/mx*100}%"></i>`).join('')}</div><div class="bt"><span>Now</span><span>1 hour</span><span>2 hours</span></div>`)}
  chart(H);
- $('hours').innerHTML=(open?H:H.slice(0,12)).map((h,i)=>`${i&&hh(h.t)=='00:00'?`<div class="hd">${fmt(h.t,{weekday:'long',day:'numeric',month:'long'})}</div>`:''}<div class="hr"><span>${!D&&!i?'Now':hh(h.t)}</span>${icon(h.kind,h.day)}<div><b>${words(h)}</b>${pips(h)}</div><div class="r ${h.c<.1?'low':'ch'}"><span class="f">${esc(pct(h.c))}</span><span class="small">${h.c>=.1&&h.mm!=null?rate(h.mm):''}</span></div><div class="r"><span class="f">${r(h.feels??h.temp)}°</span></div></div>`).join('');
- $('more').hidden=H.length<=12;$('more').textContent=open?'Show 12 hours':'Show all '+H.length+' hours';$('more').onclick=()=>{open=!open;drawDay()}}
+ $('hours').innerHTML=(open?H:D?H.filter(h=>+h.t.slice(11,13)>6&&+h.t.slice(11,13)<23):H.slice(0,12)).map((h,i)=>`${i&&hh(h.t)=='00:00'?`<div class="hd">${fmt(h.t,{weekday:'long',day:'numeric',month:'long'})}</div>`:''}<div class="hr${h.wet||h.c>=.1?'':' calm'}"><span>${!D&&!i?'Now':hh(h.t)}</span>${icon(h.kind,h.day)}<div><b>${words(h)}</b>${h.wet||h.c>=.1?pips(h):''}</div><div class="r ${h.c<.1?'low':'ch'}"><span class="f">${esc(pct(h.c))}</span><span class="small">${h.c>=.1&&h.mm!=null?rate(h.mm):''}</span></div><div class="r"><span class="f">${r(h.feels??h.temp)}°</span></div></div>`).join('');
+ $('more').hidden=H.length<=12;$('more').textContent=open?(D?'Hide the night':'Show 12 hours'):D?'Show the night too':'Show all '+H.length+' hours';$('more').onclick=()=>{open=!open;drawDay()}}
 function chart(H){const s=$('chart'),W=s.clientWidth;if(!W||H.length<2)return;const n=H.length,x=i=>14+(W-28)*(i+.5)/n,v=H.map(h=>h.feels??h.temp),lo=Math.min(...v),hi=Math.max(...v),y=t=>28+52*(1-(t-lo)/Math.max(4,hi-lo)),bw=(W-28)/n*.7;
  s.setAttribute('viewBox',`0 0 ${W} 190`);s.setAttribute('aria-label',`Feels like from ${r(lo)} to ${r(hi)} degrees. Highest hourly rain chance ${pct(Math.max(...H.map(h=>h.c)))}.`);
  s.innerHTML=`<path d="M14 166H${W-14}" stroke="var(--line)"/>`+H.map((h,i)=>{const b=Math.max(2,h.c*66);return`<rect x="${x(i)-bw/2}" y="${166-b}" width="${bw}" height="${b}" rx="${Math.min(3,b/2)}" fill="var(--rain)" opacity="${h.c<.1?.25:.35+h.c*.65}"/>`}).join('')+`<path d="${v.map((t,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(t).toFixed(1)).join('')}" fill="none" stroke="#f0a400" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`+H.map((h,i)=>i%4==1?`<text x="${x(i)}" y="${y(v[i])-10}" font-weight="700">${r(v[i])}°</text><text class="m" x="${x(i)}" y="184">${hh(h.t).slice(0,2)}</text>`:'').join('')}
-function drawTen(){const z=Z;if(!z)return;hero(z);const lo=Math.min(...z.days.map(q=>q.lo)),hi=Math.max(...z.days.map(q=>q.hi)),sp=Math.max(1,hi-lo);
+/* what changed: the forecast is kept on this device every few hours and compared with the one from about a day ago */
+const snapKey=p=>'snap_'+p.lat.toFixed(3)+'_'+p.lon.toFixed(3);
+function keepSnap(z,p){const a=store.get(snapKey(p),[]).filter(q=>Date.now()-q.at<2592e5);if(!a.length||Date.now()-a.at(-1).at>108e5){a.push({at:Date.now(),on:z.nowS.slice(0,16),d:Object.fromEntries(z.days.slice(1,8).map(q=>[q.x,[+q.c.toFixed(2),Math.round(q.hi)]]))});store.set(snapKey(p),a.slice(-20))}}
+function changes(z,snaps){const now=Date.parse(z.nowS.slice(0,16)+'Z'),ago=q=>(now-Date.parse(q.on+'Z'))/36e5,o=snaps.filter(q=>ago(q)>=10&&ago(q)<=40).sort((a,b)=>Math.abs(ago(a)-24)-Math.abs(ago(b)-24))[0];if(!o)return null;
+ const L=[];z.days.slice(1,8).forEach((q,i)=>{const p=o.d[q.x];if(!p)return;const n=i==0?'Tomorrow':fmt(q.x,{weekday:'long'}),dc=q.c-p[0],t=Math.round(q.hi)-p[1];
+  if(Math.abs(dc)>=.245)L.push([Math.abs(dc)+((q.c>=.475)!=(p[0]>=.475)?.2:0)+(i<3?.1:0),`${n}: rain chance ${dc>0?'up':'down'} from ${pct(p[0])} to ${pct(q.c)}`]);else if(Math.abs(t)>=4)L.push([Math.abs(t)/20,`${n}: ${Math.abs(t)}° ${t>0?'warmer':'colder'} than it looked`])});
+ if(!L.length)return null;const d=z.nowS.slice(0,10),x=o.on.slice(0,10);return{since:x==d?'earlier today':x==addD(d,-1)?'yesterday':fmt(x,{weekday:'long'}),items:L.sort((a,b)=>b[0]-a[0]).slice(0,2).map(q=>q[1])}}
+function drawDiff(z,p){const snaps=demo?[{on:new Date(Date.parse(z.nowS.slice(0,16)+'Z')-864e5).toISOString().slice(0,16),d:Object.fromEntries(z.days.slice(1,8).map((q,i)=>[q.x,[i==2?.3:q.c,Math.round(q.hi)]]))}]:store.get(snapKey(p),[]),c=changes(z,snaps);$('diff').dataset.has=c?1:'';$('diff').hidden=!c;if(c)$('diff').innerHTML=`<b>Changed since ${esc(c.since)}</b>${c.items.map(t=>`<p>${esc(t)}</p>`).join('')}`}
+function drawTen(){const z=Z;if(!z)return;hero(z);$('diff').hidden=!$('diff').dataset.has;const lo=Math.min(...z.days.map(q=>q.lo)),hi=Math.max(...z.days.map(q=>q.hi)),sp=Math.max(1,hi-lo);
  $('days').innerHTML=z.days.map((q,i)=>`<button><b>${i?fmt(q.x,{weekday:'short',day:'numeric'}):'Today'}</b>${icon(q.kind)}<div><span class="c ${q.c<.1?'low':''}">${esc(pct(q.c))}</span><div class="small" style="white-space:nowrap">${q.c>=.1&&q.mm!=null?cap(lots(q.mm)):'Dry'} ${pips(q)}</div></div><div class="rng"><span>${r(q.lo)}°</span><div class="track"><i style="left:${(q.lo-lo)/sp*100}%;right:${(hi-q.hi)/sp*100}%"></i></div><span>${r(q.hi)}°</span></div></button>`).join('');
  [...$('days').children].forEach((b,i)=>b.onclick=()=>{if(!i)return show('day');sel=i;open=false;setView('day');scrollTo(0,0);const c=$('chips').children[i-1];if(c)$('chips').scrollLeft=c.offsetLeft-90})}
 function setView(v){view=v;$('vday').hidden=v!='day';$('vten').hidden=v!='ten';$('hero').classList.toggle('slim',v=='ten'||sel>0);v=='day'?drawDay():drawTen();if(Z)drawSky(Z)}
@@ -244,23 +261,25 @@ function drawSky(z){const D=view=='day'&&sel?z.days[sel]:null,k=D?(D.kind=='part
  const right=Math.min(W,W/2+380),top=$('place').offsetTop-0,y=(document.querySelector('#hero .top').getBoundingClientRect().bottom-h.getBoundingClientRect().top),a=$('art');a.setAttribute('viewBox',`0 0 ${W} ${H}`);
  a.innerHTML=scene(k,slim?right-52:right-92,slim?y+34:y+66,slim?1.5:2.1,1).map(q=>q.t=='disc'?`<circle cx="${q.x}" cy="${q.y}" r="${q.r}" fill="${q.color}" opacity="${q.o}"/>`:q.t=='line'?`<path d="M${q.x1} ${q.y1}L${q.x2} ${q.y2}" stroke="${q.color}" stroke-width="${q.w}" stroke-linecap="round" opacity="${q.o}"/>`:`<path d="M${q.p.map(c=>c.map(v=>v.toFixed(1)).join(' ')).join('L')}Z" fill="${q.color}" opacity="${q.o}"/>`).join('');a.style.opacity=slim?.16:1}
 dark.addEventListener('change',()=>Z&&drawSky(Z));
-function render(d,p,msg){
+const calFor=p=>{const c=store.get('cal',null);return c&&Math.hypot(c.lat-p.lat,(c.lon-p.lon)*Math.cos(p.lat/57.3))<1.3?c:null};
+async function getCal(){const h=location.hostname.match(/^([\w-]+)\.github\.io$/),repo=location.pathname.split('/')[1];if(!h||!repo||Date.now()-store.get('calAt',0)<432e5)return;try{const q=await fetch(`https://raw.githubusercontent.com/${h[1]}/${repo}/HEAD/calibration.json`);if(q.ok)store.set('cal',await q.json());store.set('calAt',Date.now())}catch{}}
+function render(d,p,msg){CAL=demo?null:calFor(p);
  const z=Z=digest(d),f=z.next[0],fe=d.cur?.apparent_temperature??f?.feels;
  $('place').textContent=p.name+' ▾';$('temp').textContent=r(fe??d.cur?.temperature_2m??f?.temp)+'°';$('temp').setAttribute('aria-label','Feels like '+$('temp').textContent);
- const age=new Date(d.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('refresh').textContent='Updated '+age;
+ const age=new Date(d.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('refresh').textContent='↻ '+age;$('refresh').setAttribute('aria-label','Updated at '+age+'. Refresh');
  $('note').hidden=!msg;$('note').textContent=msg||'';
- $('body').hidden=false;setView(view)}
+ $('body').hidden=false;drawDiff(z,p);setView(view)}
 
 try{Object.keys(localStorage).filter(k=>k.startsWith('aw_fc_')).forEach(k=>localStorage.removeItem(k))}catch{}
 const key=p=>'fc2_'+p.lat.toFixed(3)+'_'+p.lon.toFixed(3);
 async function refresh(){const my=++token,p=places[cur];last=Date.now();const c=store.get(key(p),null);
  if(demo){render(sample(),p,'Sample data, not a real forecast.');return}
- if(c&&Date.now()-c.at<864e5)render(c,p);else{$('body').hidden=true;$('place').textContent=p.name+' ▾';$('temp').textContent='–';$('stats').innerHTML='';$('when').hidden=true;$('head').textContent='Asking the forecast models';$('agree').textContent='';$('note').hidden=true;Z=null;sel=0}
+ if(c&&Date.now()-c.at<1728e5)render(c,p);else{$('body').hidden=true;$('place').textContent=p.name+' ▾';$('temp').textContent='–';$('stats').innerHTML='';$('when').hidden=true;$('head').textContent='Asking the forecast models';$('agree').textContent='';$('note').hidden=true;Z=null;sel=0}
  $('refresh').textContent='Updating';
- try{const d=await load(p);if(my!=token)return;store.set(key(p),d);render(d,p)}
+ try{const d=await load(p);if(my!=token)return;store.set(key(p),d);render(d,p);if(Z)keepSnap(Z,p);getCal()}
  catch(e){if(my!=token)return;last=0;const why=/limit/i.test(e.message)?'Open-Meteo’s usage limit was reached. Try again later.':'Couldn’t reach Open-Meteo. Check your connection and tap Refresh.';
-  if(c&&Date.now()-c.at<864e5)render(c,p,why+' Showing your last saved forecast.');
-  else{$('head').textContent='No forecast yet';$('stats').innerHTML='';$('note').hidden=false;$('note').textContent=why+' ';const b=document.createElement('button');b.textContent='See sample data';b.onclick=()=>{demo=true;refresh()};$('note').append(b);$('refresh').textContent='Refresh'}}}
+  if(c&&Date.now()-c.at<1728e5)render(c,p,`${why} Showing the forecast saved ${new Date(c.at).toLocaleString('en-GB',{weekday:'long',hour:'2-digit',minute:'2-digit'})}.`);
+  else{$('head').textContent='No forecast yet';$('stats').innerHTML='';$('note').hidden=false;$('note').textContent=why+' ';const b=document.createElement('button');b.textContent='See sample data';b.onclick=()=>{demo=true;refresh()};$('note').append(b);$('refresh').textContent='↻ Refresh'}}}
 
 /* invented numbers, shown only after "See sample data" and always labelled */
 function sample(){const off=-new Date().getTimezoneOffset()*60,d0=localNow(off).slice(0,10),nowH=+localNow(off).slice(11,13),time=[];for(let i=0;i<264;i++)time.push(addD(d0,i/24|0)+'T'+String(i%24).padStart(2,'0')+':00');
@@ -301,13 +320,16 @@ function drawTrips(){trips=trips.filter(t=>t.b>=today());store.set('trips',trips
  el.querySelector('.del').onclick=()=>{trips.splice(i,1);store.set('trips',trips);drawTrips()};
  const k=[t.lat,t.lon,t.a,t.b].join(),c=mem[k]&&Date.now()-mem[k].at<18e5?mem[k]:mem[k]={at:Date.now(),q:tripData(t)};
  c.q.then(o=>{el.querySelector('.out').innerHTML=(o.days.length?`<div class="tdays">${o.days.map(d=>`<div>${fmt(d.x,{weekday:'short',day:'numeric'})}${icon(kind(d.c))}<b>${r(d.hi)}°</b> ${r(d.lo)}°<br>${d.mm>=.2?cap(lots(d.mm)):'Dry'}</div>`).join('')}</div>`:'')+(o.past?`<p style="margin-top:8px">${o.days.length?`From ${fmt(o.past.from,{day:'numeric',month:'short'})}, it typically feels like`:'It typically feels like'} ${r(o.past.lo)}° to ${r(o.past.hi)}°, with rain on about ${Math.round(o.past.wet*10)} days in 10. Based on the same dates in ${o.past.years} past year${o.past.years==1?'':'s'}, not a forecast.</p>`:'')+`<p style="margin-top:8px;color:var(--ink);font-weight:600">${pack(o)}</p>`}).catch(()=>{delete mem[k];el.querySelector('.out').textContent='Couldn’t load this trip. Reopen Trips to try again.'});
- return el}));if(!trips.length)$('trips').innerHTML='<p class="mute">No trips yet. Add one above.</p>'}
+ return el}));$('addtrip').hidden=!trips.length;$('tripform').hidden=!!trips.length}
+$('addtrip').onclick=()=>{$('addtrip').hidden=true;$('tripform').hidden=false;$('tq').focus()};
 
 let tab='day';
 function show(v){const f=v=='day'||v=='ten';for(const n of['forecast','trips','places'])$('v-'+n).hidden=n!=(f?'forecast':v);if(v!='places')tab=v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);if(v=='trips')drawTrips();if(v=='places')drawPlaces();if(f){sel=0;open=false;setView(v);if(!last)refresh()}}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));$('place').onclick=()=>show('places');$('done').onclick=()=>show(tab=='trips'?'day':tab);$('refresh').onclick=()=>{demo=false;refresh()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!demo&&Date.now()-last>9e5)refresh()});
 $('ta').min=$('tb').min=today();$('ta').onchange=()=>{$('tb').min=$('ta').value;if($('tb').value<$('ta').value)$('tb').value=$('ta').value};
+$('load').onclick=()=>location.reload();
+if('serviceWorker' in navigator&&isSecureContext){navigator.serviceWorker.onmessage=e=>{if(e.data=='new')$('new').hidden=false};navigator.serviceWorker.register('sw.js').catch(()=>{})}
 refresh();
 }
 </script>
