@@ -111,7 +111,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 <nav aria-label="Sections"><button data-v="day" aria-current="page">24 Hours</button><button data-v="ten">Next 10 Days</button><button data-v="more" id="nmore">More</button></nav>
 <script>
 {
-/* CORE-START: alerts.mjs runs this part too, so alerts and app always agree */
+/* CORE-START: record.mjs runs this part too, so the record and the app always agree */
 let Z=null,CAL=null;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('aw_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('aw_'+k,JSON.stringify(v))}catch{}}};
@@ -299,9 +299,9 @@ function drawSetup(){const c=plan(),save=o=>{store.set('day',{...plan(),...o})},
  e.querySelectorAll('[data-dog]').forEach(b=>b.onchange=()=>{const t=plan().times.slice();t[b.dataset.dog]=b.value;save({times:t})});const trip=(i,o)=>{const t=plan().trips.map(q=>({...q}));Object.assign(t[i],o);save({trips:t})};
  e.querySelectorAll('[data-n]').forEach(b=>b.onchange=()=>trip(b.dataset.n,{n:b.value.trim()}));e.querySelectorAll('[data-t]').forEach(b=>b.onchange=()=>trip(b.dataset.t,{t:b.value}));e.querySelectorAll('[data-d]').forEach(b=>b.onchange=()=>trip(b.dataset.d,{on:b.value}));
  e.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{save({trips:plan().trips.filter((_,i)=>i!=b.dataset.x)});drawSetup()});if($('sadd'))$('sadd').onclick=()=>{save({trips:[...plan().trips,{n:'New time',t:'13:00',on:'week'}]});drawSetup()}}
-/* the report card: record.json, kept by the alerts on GitHub, holds each morning's forecast and what followed */
+/* the report card: record.json, kept by record.mjs on GitHub, holds each morning's forecast and what followed */
 let REC=null,recAt=0,recWhy='';
-async function getRecord(){if(Date.now()-recAt<36e5&&REC)return;const h=location.hostname.match(/^([\w-]+)\.github\.io$/),repo=location.pathname.split('/')[1];if(!h||!repo){recWhy='The report card works once the app is on GitHub.';return}try{const q=await fetch(`https://raw.githubusercontent.com/${h[1]}/${repo}/HEAD/record.json`);if(q.status==404){recWhy='No forecasts saved yet. The first is saved the next time your alerts run.';return}if(!q.ok)throw 0;REC=await q.json();recAt=Date.now()}catch{recWhy='Couldn’t load the report card. Check your connection and open it again.'}}
+async function getRecord(){if(Date.now()-recAt<36e5&&REC)return;const h=location.hostname.match(/^([\w-]+)\.github\.io$/),repo=location.pathname.split('/')[1];if(!h||!repo){recWhy='The report card works once the app is on GitHub.';return}try{const q=await fetch(`https://raw.githubusercontent.com/${h[1]}/${repo}/HEAD/record.json`);if(q.status==404){recWhy='No forecasts saved yet. The first is saved the next morning.';return}if(!q.ok)throw 0;REC=await q.json();recAt=Date.now()}catch{recWhy='Couldn’t load the report card. Check your connection and open it again.'}}
 function marks(R){const lead=k=>R.days.map(d=>d.c[k]).filter(q=>q?.length==3).map(q=>({x:q[0],c:q[1],y:q[2],ok:(q[1]>=.475)==!!q[2]})),all=R.days.flatMap(d=>d.c.slice(0,7)).filter(q=>q.length==3);return{one:lead(0),L:[['Tomorrow',lead(0)],['3 days ahead',lead(2)],['A week ahead',lead(6)]],B:[['Rain unlikely',q=>q[1]<.25],['It could go either way',q=>q[1]>=.25&&q[1]<.7],['Rain very likely',q=>q[1]>=.7]].map(([t,f])=>{const a=all.filter(f);return[t,a.length,a.filter(q=>q[2]).length]}),since:R.days[0]?.d}}
 async function drawReport(){const e=$('report');if(!REC)e.innerHTML='<p class="sub" role="status">Loading</p>';await getRecord();if(!REC){e.innerHTML=`<p class="sub" role="status">${esc(recWhy)}</p>`;return}const m=marks(REC),n=m.one.length,ok=m.one.filter(q=>q.ok).length,T=m.one.slice(-28);
  if(!n){e.innerHTML=`<div class="card"><b class="ct">Nothing to mark yet</b><p class="mute" style="margin-top:4px">${m.since?`It has saved forecasts since ${fmt(m.since,{day:'numeric',month:'long'})}. `:''}Each one is marked once the day it was for is over.</p></div>`;return}
