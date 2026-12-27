@@ -1,5 +1,5 @@
 // Runs on GitHub every hour. 1) Sends a morning briefing. 2) Sends a notification before rain is likely. 3) Once a day, checks past forecasts and corrects the app's percentages.
-const BRIEFING = true;   // false turns the morning briefing off
+const BRIEFING = false;   // true turns the morning briefing back on
 // Regular times for the briefing. The app keeps yours on your phone, where this can't see them, so change them here too.
 const DAY = { dog: true, name: 'Topolina', times: ['07:00', '12:00', '17:00', '22:00'], trips: [{ n: '08:30', t: '08:30', on: 'week' }, { n: '18:00', t: '18:00', on: 'week' }] };   // on: week, end or all
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -92,12 +92,14 @@ async function record(z) {
 
 async function main() {
   if (!TOPIC) throw new Error('The secret NTFY_TOPIC is missing: Settings > Secrets and variables > Actions');
-  let d; for (let k = 0; ; k++) { try { d = await load(place); if (d.models.length < 3) throw new Error('only ' + d.models.length + ' models answered'); break; } catch (e) { if (k === 2) throw e; await new Promise(r => setTimeout(r, 20000)); } }
+  // Up to 3 tries for a full answer. Without the ensembles the chances are only a rough count of models.
+  let d; for (let k = 0; ; k++) { try { d = await load(place); if (d.models.length < 3) throw new Error('only ' + d.models.length + ' models answered'); if (d.ens.length === 2 || k === 2) break; } catch (e) { if (k === 2) throw e; } await new Promise(r => setTimeout(r, 20000)); }
   // The record keeps the uncorrected chances, so the correction never feeds on itself.
   const raw = digest(d), hour = +raw.now.slice(11, 13);
-  if (hour >= 6 && raw.days.length > 5) { try { console.log((await record(raw)) ? 'Recorded today\'s forecast' : 'Today is already recorded'); } catch (e) { console.log('::warning::Record: ' + e.message); } }
+  if (!d.ens.length) console.log('::warning::No ensemble forecasts, so nothing recorded on this run');
+  if (hour >= 6 && raw.days.length > 5 && d.ens.length) { try { console.log((await record(raw)) ? 'Recorded today\'s forecast' : 'Today is already recorded'); } catch (e) { console.log('::warning::Record: ' + e.message); } }
   const z = existsSync('calibration.json') ? digestWith(d) : raw, now = z.nowS.slice(11, 16), change = existsSync('record.json') ? moved(raw, JSON.parse(readFileSync('record.json', 'utf8'))) : '';
-  if (MANUAL) { await push('Weather alerts are working', 'Here is how the morning briefing looks:', ['white_check_mark']); if (BRIEFING) { const m = brief(z, change); await push(m.title, m.message, m.tags); } console.log('Sent a test'); return; }
+  if (MANUAL) { await push('Weather alerts are working', BRIEFING ? 'Here is how the morning briefing looks:' : 'You will hear when rain is on the way.', ['white_check_mark']); if (BRIEFING) { const m = brief(z, change); await push(m.title, m.message, m.tags); } console.log('Sent a test'); return; }
   if (hour >= QUIET_FROM) return console.log('Quiet hours');
   const list = await sent(), today = z.nowS.slice(0, 10);
   if (BRIEFING && now >= BRIEF_FROM && now < BRIEF_TO && !list.some(m => isBrief(m) && new Date((m.time + d.off) * 1000).toISOString().startsWith(today))) { const m = brief(z, change); await push(m.title, m.message, m.tags); return console.log('Sent the briefing'); }
